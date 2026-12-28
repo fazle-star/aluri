@@ -1,0 +1,11 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme) prefix(tw);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(tw);
+@import './style.css';
+@import './aluri.css';
+@import './guide.css';
+@import './history.css';
+@source "../components";
+#root {
+  display: contents;
+}

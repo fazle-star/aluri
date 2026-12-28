@@ -1,0 +1,28 @@
+{
+  "name": "aluri-local",
+  "version": "1.0.0",
+  "description": "aluri — Visualisasi Python interaktif di browser",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/history.test.js",
+    "format": "prettier --write src tests/*.js index.html vite.config.js"
+  },
+  "type": "module",
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@vitejs/plugin-react": "5.2.0",
+    "prettier": "3.10.3",
+    "tailwindcss": "4.3.5",
+    "vite": "7.3.8"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

@@ -1,0 +1,67 @@
+import Brand from './Brand.jsx'
+import Icon from './Icon.jsx'
+export default function Navbar() {
+  return (
+    <>
+      <header>
+        <div className="top wrap">
+          <div className="identity">
+            <button
+              className="logo"
+              id="logo"
+              title="Putar ulang intro aluri"
+              aria-label="aluri, putar ulang intro"
+            >
+              <Brand />
+            </button>
+            <span className="divider"></span>
+            <button id="language">
+              Python visualizer
+              <Icon name="chevron-down" />
+            </button>
+          </div>
+          <nav id="nav">
+            <button id="editorTab" className="selected">
+              <Icon name="code-xml" />
+              Editor
+            </button>
+            <button
+              id="examples"
+              aria-expanded="false"
+              aria-controls="modal"
+              aria-haspopup="dialog"
+            >
+              <Icon name="book-open" />
+              Contoh
+            </button>
+            <button id="history" aria-expanded="false" aria-controls="modal" aria-haspopup="dialog">
+              <Icon name="history" />
+              Riwayat
+            </button>
+            <button id="guideTab">
+              <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" />
+                <path d="m16.2 7.8-2.7 5.7-5.7 2.7 2.7-5.7z" />
+              </svg>
+              Panduan
+            </button>
+          </nav>
+          <div className="right">
+            <button id="predict" aria-pressed="false">
+              <Icon name="lightbulb" />
+              Mode Prediksi<span className="switch"></span>
+            </button>
+            <span className="divider"></span>
+            <button className="icon" id="settings" title="Pengaturan" aria-label="Pengaturan">
+              <Icon name="settings" />
+            </button>
+            <button className="icon" id="mobileMenu" title="Menu" aria-label="Menu">
+              <Icon name="menu" />
+            </button>
+          </div>
+        </div>
+      </header>
+      <div id="pagePaper" aria-hidden="true"></div>
+    </>
+  )
+}

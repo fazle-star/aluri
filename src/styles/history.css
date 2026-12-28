@@ -1,0 +1,31 @@
+.historyToggle {
+  width: 44px;
+  height: 26px;
+  padding: 3px;
+  display: flex;
+  flex: none;
+  justify-content: flex-start;
+  background: var(--muted);
+  border-radius: 999px;
+  transition: background-color 0.2s;
+}
+.historyToggle[aria-checked='true'] {
+  background: var(--done);
+}
+.historyToggle span {
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #0d203835;
+  transition: transform 0.22s;
+}
+.historyToggle[aria-checked='true'] span {
+  transform: translateX(18px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .historyToggle,
+  .historyToggle span {
+    transition: none;
+  }
+}

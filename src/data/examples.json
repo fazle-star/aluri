@@ -1,0 +1,957 @@
+[
+  [
+    "Fungsi dan parameter",
+    "Cara argumen masuk ke sebuah fungsi.",
+    "parentheses",
+    "def mesin(angka):\n    print(angka)\n\nx = 5\nmesin(x + 10)\nmesin(x)",
+    [
+      {
+        "n": 1,
+        "title": "Fungsi disiapkan",
+        "desc": "Python menyimpan definisi mesin(). Isinya baru berjalan saat fungsi dipanggil.",
+        "kind": "def",
+        "rows": [],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Variabel dibuat",
+        "desc": "Python menyimpan nilai 5 ke dalam variabel x.",
+        "kind": "set",
+        "rows": [["x", "5", "Global"]],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 5,
+        "title": "Argumen disiapkan",
+        "desc": "Python menghitung x + 10 dan mendapatkan 15.",
+        "kind": "arg",
+        "rows": [["x", "5", "Global"]],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 1,
+        "title": "Fungsi dipanggil",
+        "desc": "Parameter angka menerima 15. Nilai x tetap 5.",
+        "kind": "call",
+        "rows": [
+          ["x", "5", "Global"],
+          ["angka", "15", "mesin()"]
+        ],
+        "stack": ["main", "mesin(15)"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 2,
+        "title": "Output ditampilkan",
+        "desc": "Python menampilkan nilai angka, yaitu 15. Nilai x tetap 5.",
+        "kind": "print",
+        "rows": [
+          ["x", "5", "Global"],
+          ["angka", "15", "mesin()"]
+        ],
+        "stack": ["main", "mesin(15)"],
+        "out": "15\n",
+        "detail": ""
+      },
+      {
+        "n": 5,
+        "title": "Fungsi selesai",
+        "desc": "Kembali ke baris 5. Variabel lokal mesin() sudah keluar dari scope.",
+        "kind": "return",
+        "rows": [["x", "5", "Global"]],
+        "stack": ["main"],
+        "out": "15\n",
+        "detail": ""
+      },
+      {
+        "n": 6,
+        "title": "Argumen disiapkan",
+        "desc": "Python membaca x dan mendapatkan nilai 5.",
+        "kind": "arg",
+        "rows": [["x", "5", "Global"]],
+        "stack": ["main"],
+        "out": "15\n",
+        "detail": ""
+      },
+      {
+        "n": 1,
+        "title": "Fungsi dipanggil",
+        "desc": "Parameter angka menerima 5. Nilai x tetap 5.",
+        "kind": "call",
+        "rows": [
+          ["x", "5", "Global"],
+          ["angka", "5", "mesin()"]
+        ],
+        "stack": ["main", "mesin(5)"],
+        "out": "15\n",
+        "detail": ""
+      },
+      {
+        "n": 2,
+        "title": "Output ditampilkan",
+        "desc": "Python menampilkan nilai angka, yaitu 5. Nilai x tetap 5.",
+        "kind": "print",
+        "rows": [
+          ["x", "5", "Global"],
+          ["angka", "5", "mesin()"]
+        ],
+        "stack": ["main", "mesin(5)"],
+        "out": "15\n5\n",
+        "detail": ""
+      },
+      {
+        "n": 6,
+        "title": "Fungsi selesai",
+        "desc": "Kembali ke baris 6. Variabel lokal mesin() sudah keluar dari scope.",
+        "kind": "return",
+        "rows": [["x", "5", "Global"]],
+        "stack": ["main"],
+        "out": "15\n5\n",
+        "detail": ""
+      },
+      {
+        "n": 6,
+        "title": "Program selesai",
+        "desc": "Semua perintah sudah dijalankan. Kamu bisa mengulang atau menelusuri langkah sebelumnya.",
+        "kind": "done",
+        "rows": [["x", "5", "Global"]],
+        "stack": ["main"],
+        "out": "15\n5\n",
+        "detail": ""
+      }
+    ]
+  ],
+  [
+    "Variabel dan operasi",
+    "Ikuti perubahan nilai setelah operasi hitung.",
+    "equal",
+    "harga = 12000\njumlah = 3\ntotal = harga * jumlah\ntotal = total - 2000\nprint(total)",
+    [
+      {
+        "n": 1,
+        "title": "Variabel dibuat",
+        "desc": "Python menyimpan nilai 12000 ke dalam variabel harga.",
+        "kind": "set",
+        "rows": [["harga", "12000", "Global"]],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 2,
+        "title": "Variabel dibuat",
+        "desc": "Python menyimpan nilai 3 ke dalam variabel jumlah.",
+        "kind": "set",
+        "rows": [
+          ["harga", "12000", "Global"],
+          ["jumlah", "3", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 3,
+        "title": "Variabel dibuat",
+        "desc": "Python menyimpan nilai 36000 ke dalam variabel total.",
+        "kind": "set",
+        "rows": [
+          ["harga", "12000", "Global"],
+          ["jumlah", "3", "Global"],
+          ["total", "36000", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Nilai diperbarui",
+        "desc": "Nilai total berubah dari 36000 menjadi 34000.",
+        "kind": "set",
+        "rows": [
+          ["harga", "12000", "Global"],
+          ["jumlah", "3", "Global"],
+          ["total", "34000", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 5,
+        "title": "Output ditampilkan",
+        "desc": "Python menampilkan nilai total, yaitu 34000.",
+        "kind": "print",
+        "rows": [
+          ["harga", "12000", "Global"],
+          ["jumlah", "3", "Global"],
+          ["total", "34000", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "34000\n",
+        "detail": ""
+      },
+      {
+        "n": 5,
+        "title": "Program selesai",
+        "desc": "Semua perintah sudah dijalankan. Kamu bisa mengulang atau menelusuri langkah sebelumnya.",
+        "kind": "done",
+        "rows": [
+          ["harga", "12000", "Global"],
+          ["jumlah", "3", "Global"],
+          ["total", "34000", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "34000\n",
+        "detail": ""
+      }
+    ]
+  ],
+  [
+    "Percabangan",
+    "Lihat kenapa Python memilih sebuah jalur.",
+    "git-branch",
+    "nilai = 78\nif nilai >= 85:\n    print(\"Sangat baik\")\nelif nilai >= 70:\n    print(\"Lulus\")\nelse:\n    print(\"Coba lagi\")",
+    [
+      {
+        "n": 1,
+        "title": "Variabel dibuat",
+        "desc": "Python menyimpan nilai 78 ke dalam variabel nilai.",
+        "kind": "set",
+        "rows": [["nilai", "78", "Global"]],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 2,
+        "title": "Kondisi diperiksa",
+        "desc": "Kondisi nilai >= 85 bernilai False. Python melewati blok ini.",
+        "kind": "branch",
+        "rows": [["nilai", "78", "Global"]],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Kondisi diperiksa",
+        "desc": "Kondisi nilai >= 70 bernilai True. Python menjalankan blok ini.",
+        "kind": "branch",
+        "rows": [["nilai", "78", "Global"]],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 5,
+        "title": "Output ditampilkan",
+        "desc": "Python mencetak Lulus ke layar.",
+        "kind": "print",
+        "rows": [["nilai", "78", "Global"]],
+        "stack": ["main"],
+        "out": "Lulus\n",
+        "detail": ""
+      },
+      {
+        "n": 5,
+        "title": "Program selesai",
+        "desc": "Semua perintah sudah dijalankan. Kamu bisa mengulang atau menelusuri langkah sebelumnya.",
+        "kind": "done",
+        "rows": [["nilai", "78", "Global"]],
+        "stack": ["main"],
+        "out": "Lulus\n",
+        "detail": ""
+      }
+    ]
+  ],
+  [
+    "Perulangan",
+    "Jumlahkan angka di setiap iterasi.",
+    "repeat",
+    "total = 0\nfor i in range(1, 5):\n    total += i\n    print(total)\nprint(\"Selesai\")",
+    [
+      {
+        "n": 1,
+        "title": "Variabel dibuat",
+        "desc": "Python menyimpan nilai 0 ke dalam variabel total.",
+        "kind": "set",
+        "rows": [["total", "0", "Global"]],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 2,
+        "title": "Iterasi ke-1",
+        "desc": "i sekarang bernilai 1. Isi perulangan dijalankan.",
+        "kind": "loop",
+        "rows": [
+          ["total", "0", "Global"],
+          ["i", "1", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 3,
+        "title": "Nilai diperbarui",
+        "desc": "Nilai total berubah dari 0 menjadi 1.",
+        "kind": "set",
+        "rows": [
+          ["total", "1", "Global"],
+          ["i", "1", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Output ditampilkan",
+        "desc": "Python menampilkan nilai total, yaitu 1.",
+        "kind": "print",
+        "rows": [
+          ["total", "1", "Global"],
+          ["i", "1", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "1\n",
+        "detail": ""
+      },
+      {
+        "n": 2,
+        "title": "Iterasi ke-2",
+        "desc": "i sekarang bernilai 2. Isi perulangan dijalankan.",
+        "kind": "loop",
+        "rows": [
+          ["total", "1", "Global"],
+          ["i", "2", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "1\n",
+        "detail": ""
+      },
+      {
+        "n": 3,
+        "title": "Nilai diperbarui",
+        "desc": "Nilai total berubah dari 1 menjadi 3.",
+        "kind": "set",
+        "rows": [
+          ["total", "3", "Global"],
+          ["i", "2", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "1\n",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Output ditampilkan",
+        "desc": "Python menampilkan nilai total, yaitu 3.",
+        "kind": "print",
+        "rows": [
+          ["total", "3", "Global"],
+          ["i", "2", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "1\n3\n",
+        "detail": ""
+      },
+      {
+        "n": 2,
+        "title": "Iterasi ke-3",
+        "desc": "i sekarang bernilai 3. Isi perulangan dijalankan.",
+        "kind": "loop",
+        "rows": [
+          ["total", "3", "Global"],
+          ["i", "3", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "1\n3\n",
+        "detail": ""
+      },
+      {
+        "n": 3,
+        "title": "Nilai diperbarui",
+        "desc": "Nilai total berubah dari 3 menjadi 6.",
+        "kind": "set",
+        "rows": [
+          ["total", "6", "Global"],
+          ["i", "3", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "1\n3\n",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Output ditampilkan",
+        "desc": "Python menampilkan nilai total, yaitu 6.",
+        "kind": "print",
+        "rows": [
+          ["total", "6", "Global"],
+          ["i", "3", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "1\n3\n6\n",
+        "detail": ""
+      },
+      {
+        "n": 2,
+        "title": "Iterasi ke-4",
+        "desc": "i sekarang bernilai 4. Isi perulangan dijalankan.",
+        "kind": "loop",
+        "rows": [
+          ["total", "6", "Global"],
+          ["i", "4", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "1\n3\n6\n",
+        "detail": ""
+      },
+      {
+        "n": 3,
+        "title": "Nilai diperbarui",
+        "desc": "Nilai total berubah dari 6 menjadi 10.",
+        "kind": "set",
+        "rows": [
+          ["total", "10", "Global"],
+          ["i", "4", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "1\n3\n6\n",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Output ditampilkan",
+        "desc": "Python menampilkan nilai total, yaitu 10.",
+        "kind": "print",
+        "rows": [
+          ["total", "10", "Global"],
+          ["i", "4", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "1\n3\n6\n10\n",
+        "detail": ""
+      },
+      {
+        "n": 2,
+        "title": "Perulangan selesai",
+        "desc": "Semua nilai sudah diproses. Python melanjutkan ke baris berikutnya.",
+        "kind": "loop",
+        "rows": [
+          ["total", "10", "Global"],
+          ["i", "4", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "1\n3\n6\n10\n",
+        "detail": ""
+      },
+      {
+        "n": 5,
+        "title": "Output ditampilkan",
+        "desc": "Python mencetak Selesai ke layar.",
+        "kind": "print",
+        "rows": [
+          ["total", "10", "Global"],
+          ["i", "4", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "1\n3\n6\n10\nSelesai\n",
+        "detail": ""
+      },
+      {
+        "n": 5,
+        "title": "Program selesai",
+        "desc": "Semua perintah sudah dijalankan. Kamu bisa mengulang atau menelusuri langkah sebelumnya.",
+        "kind": "done",
+        "rows": [
+          ["total", "10", "Global"],
+          ["i", "4", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "1\n3\n6\n10\nSelesai\n",
+        "detail": ""
+      }
+    ]
+  ],
+  [
+    "List dan dictionary",
+    "Hitung kemunculan nilai di dalam list.",
+    "brackets",
+    "buah = [\"apel\", \"jeruk\", \"apel\"]\njumlah = {}\n\nfor nama in buah:\n    jumlah[nama] = jumlah.get(nama, 0) + 1\n\nprint(jumlah)",
+    [
+      {
+        "n": 1,
+        "title": "Variabel dibuat",
+        "desc": "Python menyimpan nilai ['apel', 'jeruk', 'apel'] ke dalam variabel buah.",
+        "kind": "set",
+        "rows": [["buah", "['apel', 'jeruk', 'apel']", "Global"]],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 2,
+        "title": "Variabel dibuat",
+        "desc": "Python menyimpan nilai {} ke dalam variabel jumlah.",
+        "kind": "set",
+        "rows": [
+          ["buah", "['apel', 'jeruk', 'apel']", "Global"],
+          ["jumlah", "{}", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Iterasi ke-1",
+        "desc": "nama sekarang bernilai 'apel'. Isi perulangan dijalankan.",
+        "kind": "loop",
+        "rows": [
+          ["buah", "['apel', 'jeruk', 'apel']", "Global"],
+          ["jumlah", "{}", "Global"],
+          ["nama", "'apel'", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 5,
+        "title": "Nilai diperbarui",
+        "desc": "Nilai jumlah berubah dari {} menjadi {'apel': 1}.",
+        "kind": "set",
+        "rows": [
+          ["buah", "['apel', 'jeruk', 'apel']", "Global"],
+          ["jumlah", "{'apel': 1}", "Global"],
+          ["nama", "'apel'", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Iterasi ke-2",
+        "desc": "nama sekarang bernilai 'jeruk'. Isi perulangan dijalankan.",
+        "kind": "loop",
+        "rows": [
+          ["buah", "['apel', 'jeruk', 'apel']", "Global"],
+          ["jumlah", "{'apel': 1}", "Global"],
+          ["nama", "'jeruk'", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 5,
+        "title": "Nilai diperbarui",
+        "desc": "Nilai jumlah berubah dari {'apel': 1} menjadi {'apel': 1, 'jeruk': 1}.",
+        "kind": "set",
+        "rows": [
+          ["buah", "['apel', 'jeruk', 'apel']", "Global"],
+          ["jumlah", "{'apel': 1, 'jeruk': 1}", "Global"],
+          ["nama", "'jeruk'", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Iterasi ke-3",
+        "desc": "nama sekarang bernilai 'apel'. Isi perulangan dijalankan.",
+        "kind": "loop",
+        "rows": [
+          ["buah", "['apel', 'jeruk', 'apel']", "Global"],
+          ["jumlah", "{'apel': 1, 'jeruk': 1}", "Global"],
+          ["nama", "'apel'", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 5,
+        "title": "Nilai diperbarui",
+        "desc": "Nilai jumlah berubah dari {'apel': 1, 'jeruk': 1} menjadi {'apel': 2, 'jeruk': 1}.",
+        "kind": "set",
+        "rows": [
+          ["buah", "['apel', 'jeruk', 'apel']", "Global"],
+          ["jumlah", "{'apel': 2, 'jeruk': 1}", "Global"],
+          ["nama", "'apel'", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Perulangan selesai",
+        "desc": "Semua nilai sudah diproses. Python melanjutkan ke baris berikutnya.",
+        "kind": "loop",
+        "rows": [
+          ["buah", "['apel', 'jeruk', 'apel']", "Global"],
+          ["jumlah", "{'apel': 2, 'jeruk': 1}", "Global"],
+          ["nama", "'apel'", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 7,
+        "title": "Output ditampilkan",
+        "desc": "Python menampilkan nilai jumlah, yaitu {'apel': 2, 'jeruk': 1}.",
+        "kind": "print",
+        "rows": [
+          ["buah", "['apel', 'jeruk', 'apel']", "Global"],
+          ["jumlah", "{'apel': 2, 'jeruk': 1}", "Global"],
+          ["nama", "'apel'", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "{'apel': 2, 'jeruk': 1}\n",
+        "detail": ""
+      },
+      {
+        "n": 7,
+        "title": "Program selesai",
+        "desc": "Semua perintah sudah dijalankan. Kamu bisa mengulang atau menelusuri langkah sebelumnya.",
+        "kind": "done",
+        "rows": [
+          ["buah", "['apel', 'jeruk', 'apel']", "Global"],
+          ["jumlah", "{'apel': 2, 'jeruk': 1}", "Global"],
+          ["nama", "'apel'", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "{'apel': 2, 'jeruk': 1}\n",
+        "detail": ""
+      }
+    ]
+  ],
+  [
+    "Rekursi",
+    "Amati tumpukan saat fungsi memanggil dirinya.",
+    "layers",
+    "def faktorial(n):\n    if n <= 1:\n        return 1\n    return n * faktorial(n - 1)\n\nhasil = faktorial(4)\nprint(hasil)",
+    [
+      {
+        "n": 1,
+        "title": "Fungsi disiapkan",
+        "desc": "Python menyimpan definisi faktorial(). Isinya baru berjalan saat fungsi dipanggil.",
+        "kind": "def",
+        "rows": [],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 6,
+        "title": "Argumen disiapkan",
+        "desc": "Python menyiapkan pemanggilan faktorial(4).",
+        "kind": "arg",
+        "rows": [],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 1,
+        "title": "Fungsi dipanggil",
+        "desc": "Parameter n menerima 4.",
+        "kind": "call",
+        "rows": [["n", "4", "faktorial()"]],
+        "stack": ["main", "faktorial(4)"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 2,
+        "title": "Kondisi diperiksa",
+        "desc": "Kondisi n <= 1 bernilai False. Python melewati blok ini.",
+        "kind": "branch",
+        "rows": [["n", "4", "faktorial()"]],
+        "stack": ["main", "faktorial(4)"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Argumen disiapkan",
+        "desc": "Python menyiapkan pemanggilan faktorial(3).",
+        "kind": "arg",
+        "rows": [["n", "4", "faktorial()"]],
+        "stack": ["main", "faktorial(4)"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 1,
+        "title": "Fungsi dipanggil",
+        "desc": "Parameter n menerima 3.",
+        "kind": "call",
+        "rows": [
+          ["n", "4", "faktorial()"],
+          ["n", "3", "faktorial() · 2"]
+        ],
+        "stack": ["main", "faktorial(4)", "faktorial(3)"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 2,
+        "title": "Kondisi diperiksa",
+        "desc": "Kondisi n <= 1 bernilai False. Python melewati blok ini.",
+        "kind": "branch",
+        "rows": [
+          ["n", "4", "faktorial()"],
+          ["n", "3", "faktorial() · 2"]
+        ],
+        "stack": ["main", "faktorial(4)", "faktorial(3)"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Argumen disiapkan",
+        "desc": "Python menyiapkan pemanggilan faktorial(2).",
+        "kind": "arg",
+        "rows": [
+          ["n", "4", "faktorial()"],
+          ["n", "3", "faktorial() · 2"]
+        ],
+        "stack": ["main", "faktorial(4)", "faktorial(3)"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 1,
+        "title": "Fungsi dipanggil",
+        "desc": "Parameter n menerima 2.",
+        "kind": "call",
+        "rows": [
+          ["n", "4", "faktorial()"],
+          ["n", "3", "faktorial() · 2"],
+          ["n", "2", "faktorial() · 3"]
+        ],
+        "stack": ["main", "faktorial(4)", "faktorial(3)", "faktorial(2)"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 2,
+        "title": "Kondisi diperiksa",
+        "desc": "Kondisi n <= 1 bernilai False. Python melewati blok ini.",
+        "kind": "branch",
+        "rows": [
+          ["n", "4", "faktorial()"],
+          ["n", "3", "faktorial() · 2"],
+          ["n", "2", "faktorial() · 3"]
+        ],
+        "stack": ["main", "faktorial(4)", "faktorial(3)", "faktorial(2)"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Argumen disiapkan",
+        "desc": "Python menyiapkan pemanggilan faktorial(1).",
+        "kind": "arg",
+        "rows": [
+          ["n", "4", "faktorial()"],
+          ["n", "3", "faktorial() · 2"],
+          ["n", "2", "faktorial() · 3"]
+        ],
+        "stack": ["main", "faktorial(4)", "faktorial(3)", "faktorial(2)"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 1,
+        "title": "Fungsi dipanggil",
+        "desc": "Parameter n menerima 1.",
+        "kind": "call",
+        "rows": [
+          ["n", "4", "faktorial()"],
+          ["n", "3", "faktorial() · 2"],
+          ["n", "2", "faktorial() · 3"],
+          ["n", "1", "faktorial() · 4"]
+        ],
+        "stack": ["main", "faktorial(4)", "faktorial(3)", "faktorial(2)", "faktorial(1)"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 2,
+        "title": "Kondisi diperiksa",
+        "desc": "Kondisi n <= 1 bernilai True. Python menjalankan blok ini.",
+        "kind": "branch",
+        "rows": [
+          ["n", "4", "faktorial()"],
+          ["n", "3", "faktorial() · 2"],
+          ["n", "2", "faktorial() · 3"],
+          ["n", "1", "faktorial() · 4"]
+        ],
+        "stack": ["main", "faktorial(4)", "faktorial(3)", "faktorial(2)", "faktorial(1)"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Fungsi selesai",
+        "desc": "Kembali ke baris 4. Nilai yang dikembalikan adalah 1.",
+        "kind": "return",
+        "rows": [
+          ["n", "4", "faktorial()"],
+          ["n", "3", "faktorial() · 2"],
+          ["n", "2", "faktorial() · 3"]
+        ],
+        "stack": ["main", "faktorial(4)", "faktorial(3)", "faktorial(2)"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Fungsi selesai",
+        "desc": "Kembali ke baris 4. Nilai yang dikembalikan adalah 2.",
+        "kind": "return",
+        "rows": [
+          ["n", "4", "faktorial()"],
+          ["n", "3", "faktorial() · 2"]
+        ],
+        "stack": ["main", "faktorial(4)", "faktorial(3)"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Fungsi selesai",
+        "desc": "Kembali ke baris 4. Nilai yang dikembalikan adalah 6.",
+        "kind": "return",
+        "rows": [["n", "4", "faktorial()"]],
+        "stack": ["main", "faktorial(4)"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 6,
+        "title": "Fungsi selesai",
+        "desc": "Kembali ke baris 6. Nilai yang dikembalikan adalah 24.",
+        "kind": "return",
+        "rows": [],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 6,
+        "title": "Variabel dibuat",
+        "desc": "Python menyimpan nilai 24 ke dalam variabel hasil.",
+        "kind": "set",
+        "rows": [["hasil", "24", "Global"]],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 7,
+        "title": "Output ditampilkan",
+        "desc": "Python menampilkan nilai hasil, yaitu 24.",
+        "kind": "print",
+        "rows": [["hasil", "24", "Global"]],
+        "stack": ["main"],
+        "out": "24\n",
+        "detail": ""
+      },
+      {
+        "n": 7,
+        "title": "Program selesai",
+        "desc": "Semua perintah sudah dijalankan. Kamu bisa mengulang atau menelusuri langkah sebelumnya.",
+        "kind": "done",
+        "rows": [["hasil", "24", "Global"]],
+        "stack": ["main"],
+        "out": "24\n",
+        "detail": ""
+      }
+    ]
+  ],
+  [
+    "Telusuri error",
+    "Cari tahu kenapa program berhenti.",
+    "circle-alert",
+    "saldo = 15000\norang = 3\norang -= 3\nbagian = saldo / orang\nprint(bagian)",
+    [
+      {
+        "n": 1,
+        "title": "Variabel dibuat",
+        "desc": "Python menyimpan nilai 15000 ke dalam variabel saldo.",
+        "kind": "set",
+        "rows": [["saldo", "15000", "Global"]],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 2,
+        "title": "Variabel dibuat",
+        "desc": "Python menyimpan nilai 3 ke dalam variabel orang.",
+        "kind": "set",
+        "rows": [
+          ["saldo", "15000", "Global"],
+          ["orang", "3", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 3,
+        "title": "Nilai diperbarui",
+        "desc": "Nilai orang berubah dari 3 menjadi 0.",
+        "kind": "set",
+        "rows": [
+          ["saldo", "15000", "Global"],
+          ["orang", "0", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "",
+        "detail": ""
+      },
+      {
+        "n": 4,
+        "title": "Terjadi error",
+        "desc": "Pembaginya bernilai nol. Periksa nilai pembagi sebelum melakukan pembagian.",
+        "kind": "error",
+        "rows": [
+          ["saldo", "15000", "Global"],
+          ["orang", "0", "Global"]
+        ],
+        "stack": ["main"],
+        "out": "",
+        "detail": "ZeroDivisionError: division by zero"
+      }
+    ]
+  ],
+  [
+    "Input pengguna",
+    "Beri masukan lewat keyboard.",
+    "keyboard",
+    "nama = input(\"Siapa namamu? \")\nprint(\"Halo,\", nama)",
+    []
+  ]
+]
