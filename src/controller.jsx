@@ -6,6 +6,8 @@ import { pythonRun, getAssets } from './engine/runner.js'
 import { createIntro } from './intro.js'
 import { installGuide } from './guide.js'
 import { Examples, History } from './components/CodeMenus.jsx'
+import { StepHelp, Questions, Guess, Support } from './components/Learning.jsx'
+import { explainStep, nextPrediction, predictionAt, predictionHints } from './learning.js'
 import { createHistoryStore } from './history.js'
 
 export function mountAluri() {
@@ -13,6 +15,9 @@ export function mountAluri() {
   const historyStore = createHistoryStore()
   window.addEventListener('storage', historyStore.onStorage)
   let menuRoot = null
+  const helpRoot = createRoot(document.getElementById('stepHelp'))
+  let detail = false,
+    trail = []
 
   const $ = (id) => document.getElementById(id)
   const esc = (s) =>
@@ -48,6 +53,7 @@ export function mountAluri() {
     playing = false,
     isDemo = true,
     prediction = false,
+    beforeFirstPrint = false,
     speed = read('speed', 1),
     timer,
     noticeTimer,
@@ -268,6 +274,8 @@ export function mountAluri() {
     )
   }
   function paintLines() {
+    detail = false
+    trail = []
     const ls = program.split('\n')
     $('codePanel').classList.toggle('long', ls.length > 7)
     $('lines').innerHTML = ls
@@ -323,15 +331,37 @@ export function mountAluri() {
       .join('')
   }
   function render() {
-    const s = steps[pos],
-      prev = steps[pos - 1]
+    // Keep the execution trace intact if the first instruction itself prints.
+    const s = beforeFirstPrint
+      ? {
+          n: steps[0].n,
+          title: 'Siap mencetak',
+          desc: 'Tekan Lanjut untuk menebak hasilnya sebelum output ditampilkan.',
+          kind: 'ready',
+          rows: [],
+          stack: ['main'],
+          out: '',
+        }
+      : steps[pos]
+    const prev = steps[pos - 1]
     positionLine(s.n, s.kind)
     $('stepNo').textContent = 'Langkah ' + pad(pos + 1)
     $('total').textContent = '/ ' + pad(steps.length)
     $('atLine').textContent = 'Baris ' + s.n
     $('event').className = s.kind === 'error' ? 'error' : s.kind === 'done' ? 'done' : ''
     $('event').innerHTML = icon(roles[s.kind] || 'code-xml') + esc(s.title)
-    $('reason').innerHTML = rich(s.desc, s.rows)
+    const info = beforeFirstPrint ? null : explainStep(steps, pos)
+    const description =
+      s.kind === 'set' && info?.old !== undefined && info.old !== info.result && !info.mutation
+        ? 'Python menyimpan ' +
+          info.result +
+          ' di ' +
+          info.name +
+          ', menggantikan ' +
+          info.old +
+          '.'
+        : s.desc
+    $('reason').innerHTML = rich(description, s.rows)
     $('traceError').hidden = !s.detail
     $('traceError').textContent = s.detail || ''
     $('values').innerHTML =
@@ -393,6 +423,7 @@ export function mountAluri() {
     $('reset').disabled = pos === 0
     $('next').innerHTML =
       pos === steps.length - 1 ? 'Ulangi' + icon('rotate-ccw') : 'Lanjut' + icon('arrow-right')
+    paintHelp(s, info)
     if (pos === steps.length - 1 && playing) stop()
   }
   function playButton() {
@@ -406,9 +437,15 @@ export function mountAluri() {
     playing = false
     playButton()
   }
-  function go(i) {
+  function go(i, followingOrigin = false, revealed = false) {
+    if (dia.open && dia.classList.contains('prediction-panel')) close()
+    if (!followingOrigin) {
+      trail = []
+      detail = false
+    }
     stop()
     pos = Math.max(0, Math.min(steps.length - 1, i))
+    beforeFirstPrint = !revealed && prediction && pos === 0 && predictionAt(steps, 0)
     render()
   }
   function auto() {
@@ -426,54 +463,136 @@ export function mountAluri() {
     playButton()
     auto()
   }
-  function advance() {
-    if (pos === steps.length - 1) return go(0)
-    const current = steps[pos],
-      next = steps[pos + 1]
-    if (prediction && next.kind === 'print' && next.out !== current.out) {
-      const answer = next.out.slice(current.out.length).trim()
-      openBox(
-        'Mode Prediksi',
-        '<p>Apa yang akan dicetak pada baris ' +
-          next.n +
-          '?</p><div class="snippet" style="min-height:0">' +
-          highlight(program.split('\n')[next.n - 1].trim()) +
-          '</div><form id="guessForm"><label>Prediksimu<input id="answer" autocomplete="off"></label></form><p id="feedback" role="status" hidden></p><button id="reveal" class="solid">Cek Jawaban</button><button id="pass" class="outline">Lewati</button>',
+  function showPanel(title, className, component) {
+    openBox(title, '')
+    dia.className = className
+    menuRoot = createRoot(content)
+    flushSync(() => menuRoot.render(component))
+  }
+
+  function paintHelp(step, info) {
+    const future = beforeFirstPrint ? 0 : nextPrediction(steps, pos)
+    const nextLine = future === -1 ? null : steps[future].n
+    const cue = $('predictionCue'),
+      pin = $('predictionPin')
+    cue.hidden = !nextLine && !prediction
+    cue.innerHTML =
+      icon('lightbulb') +
+      (nextLine
+        ? prediction
+          ? 'Prediksi sebelum baris ' + nextLine + ' · langkah ' + (future + 1)
+          : 'Aktifkan prediksi · baris ' + nextLine
+        : 'Tidak ada prediksi berikutnya')
+    cue.setAttribute('aria-pressed', String(prediction))
+    cue.title = prediction ? 'Matikan Mode Prediksi' : 'Aktifkan Mode Prediksi'
+    cue.setAttribute('aria-label', cue.textContent + '. ' + cue.title)
+    $('track').classList.toggle('withCue', !cue.hidden)
+    const prevLine = document.querySelector('[data-question]')
+    if (prevLine) prevLine.removeAttribute('data-question')
+    pin.hidden = !prediction || !nextLine
+    if (!pin.hidden) {
+      pin.style.left = (100 * future) / Math.max(1, steps.length - 1) + '%'
+      $('l' + nextLine)?.setAttribute('data-question', 'true')
+      $('scrub').setAttribute(
+        'aria-valuetext',
+        'Langkah ' + (pos + 1) + ' dari ' + steps.length + '. ' + cue.textContent,
       )
-      $('answer').focus()
-      const submit = () => {
-        const right = $('answer').value.trim() === answer
-        $('answer').disabled = true
-        $('feedback').hidden = false
-        $('feedback').textContent =
-          (right ? 'Tepat! ' : 'Output yang benar adalah ' + (answer || 'baris kosong') + '. ') +
-          next.desc
-        $('reveal').textContent = 'Lanjut'
-        $('reveal').onclick = pass
-        $('pass').hidden = true
-      }
-      const pass = () => {
-        close()
-        go(pos + 1)
-      }
-      $('reveal').onclick = submit
-      on('pass', pass)
-      $('guessForm').onsubmit = (e) => {
-        e.preventDefault()
-        submit()
-      }
-      return
     }
+    $('vars').hidden = detail
+    if (!step.out && nextLine)
+      $('output').textContent =
+        'Belum ada output.\n' +
+        (/^\s*print\s*\(/.test(program.split('\n')[nextLine - 1]) ? 'print()' : 'Cetak') +
+        ' di baris ' +
+        nextLine +
+        '.'
+    const backTo = trail.at(-1)
+    helpRoot.render(
+      <StepHelp
+        info={info}
+        key={pos}
+        step={step}
+        open={detail}
+        onToggle={(v) => {
+          stop()
+          detail = v
+          if (!v) trail = []
+          paintHelp(step, info)
+        }}
+        goTo={(i) => {
+          trail.push(pos)
+          go(i, true)
+        }}
+        returnTo={
+          backTo === undefined
+            ? null
+            : { line: steps[backTo].n, step: backTo + 1, run: () => go(trail.pop(), true) }
+        }
+        ask={() =>
+          showPanel(
+            'Masih bingung?',
+            'learning-panel',
+            <Questions info={info} step={step} pos={pos} nextLine={nextLine} />,
+          )
+        }
+      />,
+    )
+  }
+
+  function askPrediction(target) {
+    const step = steps[target]
+    const expected = step.out.slice(steps[target - 1]?.out.length ?? 0).trim()
+    const finish = () => {
+      close()
+      go(target, false, true)
+    }
+    showPanel(
+      'Mode Prediksi',
+      'learning-panel prediction-panel',
+      <Guess
+        line={step.n}
+        step={target + 1}
+        snippet={program.split('\n')[step.n - 1]?.trim()}
+        expected={expected}
+        hints={predictionHints(program, steps, target)}
+        advance={finish}
+        disable={() => {
+          close()
+          togglePrediction()
+        }}
+      />,
+    )
+    $('answer').focus()
+  }
+
+  function advance() {
+    if (beforeFirstPrint) return askPrediction(0)
+    if (pos === steps.length - 1) return go(0)
+    if (prediction && predictionAt(steps, pos + 1)) return askPrediction(pos + 1)
+    trail = []
+    detail = false
     pos++
     render()
   }
+
   function togglePrediction() {
+    stop()
     prediction = !prediction
     $('predict').setAttribute('aria-pressed', prediction)
-    if (prediction) {
-      go(0)
-      toast('Mode Prediksi aktif. Tebak hasil sebelum setiap print().')
-    } else toast('Mode Prediksi nonaktif.')
+    if (!editing) {
+      if (prediction && pos === steps.length - 1 && nextPrediction(steps, -1) !== -1) go(0)
+      else {
+        beforeFirstPrint = prediction && pos === 0 && predictionAt(steps, 0)
+        render()
+      }
+    }
+    if (prediction)
+      toast(
+        editing || beforeFirstPrint || nextPrediction(steps, pos) !== -1
+          ? 'Soal muncul sebelum output dicetak. Ikuti tanda ? di timeline.'
+          : 'Mode Prediksi aktif. Belum ada langkah cetak berikutnya.',
+      )
+    else toast('Mode Prediksi nonaktif.')
   }
   function actions() {
     on('next', () => {
@@ -483,7 +602,16 @@ export function mountAluri() {
     on('back', () => go(pos - 1))
     on('play', play)
     on('reset', () => go(0))
-    $('scrub').oninput = (e) => go(Number(e.target.value))
+    $('scrub').oninput = (e) => {
+      const to = Number(e.target.value)
+      const upcoming = beforeFirstPrint ? 0 : prediction ? nextPrediction(steps, pos) : -1
+      if (upcoming !== -1 && to >= upcoming) {
+        go(upcoming - 1)
+        askPrediction(upcoming)
+      } else go(to)
+    }
+    on('predictionCue', togglePrediction)
+    on('support', support)
     $('speed').value = String(speed)
     $('speed').onchange = (e) => {
       speed = Number(e.target.value)
@@ -536,6 +664,7 @@ export function mountAluri() {
     program = code
     steps = result
     pos = Math.min(idx, result.length - 1)
+    beforeFirstPrint = prediction && pos === 0 && predictionAt(steps, 0)
     isDemo = isExample
     editMode(false)
     if (innerWidth < 801)
@@ -827,6 +956,9 @@ export function mountAluri() {
     document.documentElement.style.setProperty('--scale', textSize / 1.235)
     if (editing) paintCode()
   }
+  function support() {
+    showPanel('Dukung aluri', 'learning-panel support-panel', <Support />)
+  }
   function settings() {
     openBox(
       'Pengaturan',
@@ -848,7 +980,7 @@ export function mountAluri() {
           'predictMenu',
           'lightbulb',
           'Mode Prediksi',
-          'Tebak hasil sebelum ditampilkan.',
+          'Soal muncul sebelum langkah yang mencetak output.',
           '<span class="switch"></span>',
         ) +
         item(
@@ -863,6 +995,7 @@ export function mountAluri() {
           'eye',
           document.documentElement.dataset.theme === 'dark' ? 'Mode terang' : 'Mode gelap',
         ) +
+        item('supportMenu', 'circle-help', 'Dukung aluri', 'Sukarela · QRIS belum aktif') +
         item('replay', 'circle-play', 'Lihat intro aluri'),
     )
     $('predictMenu').setAttribute('aria-pressed', prediction)
@@ -881,6 +1014,7 @@ export function mountAluri() {
       aluri.toggleTheme()
       settings()
     })
+    on('supportMenu', support)
     on('replay', intro)
     ;[1, 1.235, 1.5].forEach((sz, i) =>
       on('sz' + i, () => {
@@ -985,9 +1119,9 @@ export function mountAluri() {
     expand,
     dismissMenu,
     getMenu: () => activeMenu,
-    getEditor: () => ({ program, steps, pos, editing, isDemo }),
+    getEditor: () => ({ program, steps, pos, editing, isDemo, beforeFirstPrint }),
     setEditor: (state) => {
-      ;({ program, steps, pos, isDemo } = state)
+      ;({ program, steps, pos, isDemo, beforeFirstPrint = false } = state)
     },
   })
 }
