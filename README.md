@@ -109,7 +109,7 @@ aluri menyimpan hingga **18 program unik terbaru** di profil browser yang kamu p
 - **Bersihkan daftar** lewat **Riwayat → Hapus riwayat**, lalu konfirmasi. Kode di editor tetap terlihat sampai diganti atau halaman dimuat ulang.
 - **Di komputer bersama**, matikan penyimpanan sebelum menjalankan kode. Hapus riwayat yang sudah tidak diperlukan dan muat ulang halaman setelah selesai. Siapa pun yang memakai profil browser itu bisa membaca kode yang tersimpan sebagai teks biasa.
 
-Hindari memasukkan kata sandi, token, atau data pribadi. aluri tidak mengirim kode, jawaban `input()`, output, atau riwayat ke server. Riwayat tidak disinkronkan antarperangkat.
+Hindari memasukkan kata sandi, token, atau data pribadi. Eksekusi Python, hint lokal, prediksi, dan riwayat berlangsung di browser; riwayat tidak disinkronkan antarperangkat. Fitur **Tanya aluri (AI)** bersifat opsional: setelah pengguna menekan tombol kirim dengan persetujuan, pertanyaan dan cakupan kode serta data langkah yang ditampilkan dikirim ke Cloudflare Workers AI. Riwayat dan seluruh input/output eksekusi tidak otomatis dikirim. Cloudflare Turnstile melakukan verifikasi anti-bot; counter kuota menyimpan tanggal dan pengenal jaringan yang di-hash, bukan kode atau jawaban. Lihat [Privasi Cloudflare](https://www.cloudflare.com/privacypolicy/). Jawaban AI dapat keliru; jika fitur AI atau kuota tidak tersedia, gunakan hint lokal.
 
 <details>
 <summary><strong>Di mana data disimpan?</strong></summary>

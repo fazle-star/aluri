@@ -532,7 +532,7 @@ export function mountAluri() {
           showPanel(
             'Masih bingung?',
             'learning-panel',
-            <Questions info={info} step={step} pos={pos} nextLine={nextLine} />,
+            <Questions info={info} step={step} pos={pos} nextLine={nextLine} snippet={program.split('\n')[step.n - 1] ?? ''} program={program} />,
           )
         }
       />,
@@ -995,7 +995,7 @@ export function mountAluri() {
           'eye',
           document.documentElement.dataset.theme === 'dark' ? 'Mode terang' : 'Mode gelap',
         ) +
-        item('supportMenu', 'circle-help', 'Dukung aluri', 'Sukarela · QRIS belum aktif') +
+        item('supportMenu', 'circle-help', 'Dukung aluri', 'Sukarela / QRIS tersedia') +
         item('replay', 'circle-play', 'Lihat intro aluri'),
     )
     $('predictMenu').setAttribute('aria-pressed', prediction)

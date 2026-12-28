@@ -2,12 +2,14 @@ import { defineConfig, normalizePath } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { pageHead } from './src/seo.js'
+import aluriAiDev from './aluri-ai-dev.js'
 
 export default defineConfig({
   base: './',
   plugins: [
     react(),
     tailwindcss(),
+    aluriAiDev(),
     {
       name: 'aluri-page-head',
       transformIndexHtml(_, { filename }) {
