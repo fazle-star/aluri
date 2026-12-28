@@ -54,7 +54,7 @@ export function StepHelp({ info, open, onToggle, goTo, returnTo, ask, step }) {
                         >
                           Baris {term.origin.line}
                           {term.origin.line !== term.origin.index + 1
-                            ? ' Ãƒâ€šÃ‚Â· langkah ' + (term.origin.index + 1)
+                            ? ' · langkah ' + (term.origin.index + 1)
                             : ''}
                           <Icon name="corner-down-right" />
                         </button>
@@ -86,7 +86,7 @@ export function StepHelp({ info, open, onToggle, goTo, returnTo, ask, step }) {
         {open && returnTo && (
           <button className="return-trace" onClick={returnTo.run}>
             <Icon name="undo-2" />
-            Kembali ke baris {returnTo.line} Ãƒâ€šÃ‚Â· langkah {returnTo.step}
+            Kembali ke baris {returnTo.line} · langkah {returnTo.step}
           </button>
         )}
       </div>
@@ -255,7 +255,7 @@ export function Guess({ line, step, snippet, expected, hints, advance, disable }
     <form id="guessForm" onSubmit={submit} autoComplete="off">
       <div className="aid-kicker">
         <Icon name="route" />
-        Langkah {step} <span>Ãƒâ€šÃ‚Â·</span> Baris {line} <em>Output dijeda</em>
+        Langkah {step} <span>·</span> Baris {line} <em>Output dijeda</em>
       </div>
       <h3>Apa yang akan dicetak?</h3>
       <pre className="predict-code">
