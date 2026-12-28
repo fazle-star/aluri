@@ -9,3 +9,34 @@
 #root {
   display: contents;
 }
+
+/* Readable content while the app loads or when JavaScript is unavailable. */
+.summary {
+  width: min(88%, 38rem);
+  margin-inline: auto;
+  padding-block: 12vh;
+  line-height: 1.7;
+}
+.summary > * + * {
+  display: block;
+  margin-top: 1rem;
+}
+.summary a {
+  color: var(--done);
+}
+.summary pre {
+  padding: 1rem;
+  background: var(--shade);
+  border-radius: 1rem;
+  overflow: auto;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .summary {
+    animation: summary-in 180ms 350ms backwards;
+  }
+  @keyframes summary-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

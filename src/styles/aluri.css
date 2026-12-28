@@ -744,7 +744,7 @@ header {
 [aria-pressed='true'] .switch {
   background: #d64538;
 }
-nav button.selected {
+nav :is(button, a).selected {
   background: var(--paper);
   color: var(--ink);
 }
@@ -904,6 +904,7 @@ h3 svg,
   border-color: var(--done);
 }
 #track:focus-within,
+nav a:focus-visible,
 button:focus-visible,
 select:focus-visible,
 input:focus-visible {
@@ -921,7 +922,7 @@ input:focus-visible {
 [data-theme='dark'] header {
   background: #101d31;
 }
-[data-theme='dark'] nav button.selected {
+[data-theme='dark'] nav :is(button, a).selected {
   background: #28425d;
   box-shadow: none;
 }

@@ -91,7 +91,9 @@ select {
   font-weight: 650;
   background: transparent;
 }
-button {
+button,
+nav a {
+  text-decoration: none;
   display: inline-flex;
   gap: 9px;
   padding: 0;
@@ -104,13 +106,15 @@ button {
     transform 0.18s,
     color 0.18s;
 }
-button:active:not(:disabled) {
+button:active:not(:disabled),
+nav a:active {
   transform: scale(0.97);
 }
 button:disabled {
   opacity: 0.42;
   cursor: default;
 }
+nav a:focus-visible,
 button:focus-visible,
 select:focus-visible,
 input:focus-visible {
@@ -211,7 +215,7 @@ h3,
 nav {
   gap: 6px;
 }
-nav button,
+nav :is(button, a),
 #predict {
   height: 41px;
   border-radius: 11px;
@@ -220,13 +224,13 @@ nav button,
   color: #eaf0ec;
   padding: 0 18px;
 }
-nav button:not(.selected):hover,
+nav :is(button, a):not(.selected):hover,
 header .icon:hover,
 .fileBar button:hover,
 .editActions button:not(.solid):hover {
   background: #fff2;
 }
-nav button.selected {
+nav :is(button, a).selected {
   background: linear-gradient(#fffdf6, #f5ecdc);
   color: var(--ink);
   font-weight: 750;
@@ -1250,7 +1254,7 @@ h2 {
   .right {
     gap: 12px;
   }
-  nav button {
+  nav :is(button, a) {
     padding: 0 12px;
   }
   .timeline {
@@ -1365,7 +1369,7 @@ h2 {
     width: 100%;
     margin-top: 11px;
   }
-  nav button {
+  nav :is(button, a) {
     flex: 1;
     height: 36px;
     font-size: 0.91rem;
@@ -1677,7 +1681,7 @@ h2 {
   }
   #demo,
   .tools .divider,
-  nav button .icon {
+  nav :is(button, a) .icon {
     display: none;
   }
   .logo {

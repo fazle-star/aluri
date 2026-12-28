@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aluri.web.id/sitemap.xml

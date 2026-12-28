@@ -1,4 +1,4 @@
-'use strict'
+import { isGuide } from './routes.js'
 // The intro runs independently from the code being visualized.
 export function createIntro(highlight) {
   const root = document.documentElement
@@ -300,13 +300,13 @@ export function createIntro(highlight) {
       if (ending) ending()
       else if (stage.open) play()
     })
-    if (location.hash === '#panduan') root.classList.remove('boot')
+    if (isGuide()) root.classList.remove('boot')
     else initialIntro()
     window.addEventListener('pageshow', (e) => {
       if (
         e.persisted &&
         !ending &&
-        location.hash !== '#panduan' &&
+        !isGuide() &&
         !document.querySelector('dialog[open]')
       )
         initialIntro()

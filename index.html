@@ -3,12 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>aluri — Visualisasi Python</title>
     <meta name="theme-color" content="#F7F8FA" />
-    <meta
-      name="description"
-      content="Telusuri alur program Python, amati perubahan variabel, dan lihat proses di balik output."
-    />
     <link rel="icon" href="/favicon.svg" />
     <link
       rel="preload"
@@ -26,8 +21,23 @@
     />
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>Aktifkan JavaScript untuk menjalankan aluri.</noscript>
+    <div id="root">
+      <article class="summary">
+        <h1>aluri</h1>
+        <p>Ikuti alur kode Python, pahami setiap langkah.</p>
+        <p>
+          Tulis kode sendiri atau pilih contoh. Gunakan tombol Lanjut dan Kembali untuk melihat
+          baris yang dijalankan, perubahan nilai variabel, dan output program.
+        </p>
+        <p>
+          Misalnya, jika <code>x = 5</code>, pemanggilan <code>mesin(x + 10)</code> mengirim nilai
+          15 ke fungsi. Nilai <code>x</code> tetap 5. Coba Mode Prediksi untuk menebak apa yang akan
+          dicetak berikutnya.
+        </p>
+        <a href="./panduan/">Baca panduan visualisasi Python di aluri</a>
+        <noscript>Aktifkan JavaScript untuk menjalankan editor interaktif.</noscript>
+      </article>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
