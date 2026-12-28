@@ -10,6 +10,8 @@
 </p>
 
 <p align="center">
+  <a href="https://aluri.web.id/"><strong>Buka aluri</strong></a> ·
+  <a href="https://aluri.web.id/panduan/">Panduan</a> ·
   <a href="#coba-demo">Coba demo</a> ·
   <a href="#jelajahi-fitur">Jelajahi fitur</a> ·
   <a href="#riwayat-dan-privasi">Riwayat dan privasi</a> ·
