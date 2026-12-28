@@ -1,5 +1,5 @@
 // Public sitekey only. Never put TEST_TOKEN, TURNSTILE_SECRET or another secret here.
-export const TURNSTILE_SITE_KEY = "0x4AAAAAAHFkwFE9EJhyVzfMzfz1u43iBUw"
+export const TURNSTILE_SITE_KEY = "0x4AAAAAAHFkwMnu9hT7vbRP"
 export const AI_ENDPOINT = import.meta.env.DEV
   ? '/api/aluri-ai'
   : 'https://aluri-ai.fazle-star.workers.dev/ask-public'
