@@ -53,6 +53,17 @@ export default function Navbar() {
               Mode Prediksi<span className="switch"></span>
             </button>
             <span className="divider"></span>
+            <button
+              id="support"
+              title="Dukung aluri"
+              aria-label="Dukung aluri"
+              aria-haspopup="dialog"
+            >
+              <svg viewBox="0 0 24 24" className="icon" aria-hidden="true">
+                <path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2" />
+              </svg>
+              <span>Dukung</span>
+            </button>
             <button className="icon" id="settings" title="Pengaturan" aria-label="Pengaturan">
               <Icon name="settings" />
             </button>

@@ -97,6 +97,7 @@ export default function Workspace() {
               <p id="reason"></p>
               <pre id="traceError" hidden></pre>
             </div>
+            <div id="stepHelp"></div>
             <div id="vars">
               <table>
                 <thead>
@@ -161,7 +162,11 @@ export default function Workspace() {
             <button id="play" aria-label="Putar"></button>
           </div>
           <div id="track">
+            <button id="predictionCue" hidden></button>
             <div id="ticks" aria-hidden="true"></div>
+            <span id="predictionPin" aria-hidden="true" hidden>
+              ?
+            </span>
             <input
               type="range"
               min="0"
