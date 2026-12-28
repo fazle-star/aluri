@@ -1,3 +1,4 @@
+import { homePath } from '../routes.js'
 import engine from './trace.py?raw'
 import workerSource from './worker.js?raw'
 import frameSource from './frame.js?raw'
@@ -14,7 +15,7 @@ export async function getAssets() {
         'python_stdlib.zip',
         'pyodide-lock.json',
       ].map(async (name, i) => {
-        const resp = await fetch('./runtime/' + name)
+        const resp = await fetch(homePath + 'runtime/' + name)
         if (!resp.ok) throw Error('Aset Python belum dapat dimuat.')
         return i < 2 ? resp.text() : resp.arrayBuffer()
       }),
