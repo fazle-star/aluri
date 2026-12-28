@@ -1,34 +1,72 @@
-# aluri
+<p align="center">
+  <img src="public/favicon.svg" width="84" height="84" alt="">
+</p>
 
-Telusuri kode Python selangkah demi selangkah. Paket ini memuat proyek yang bisa diedit dan hasil build yang bisa langsung diunggah. Semua perintah di bawah dijalankan dari folder `aluri` yang berisi `package.json`.
+<h1 align="center">aluri</h1>
 
-## Mulai di komputer sendiri
+<p align="center">
+  <strong>Ikuti alur kode, pahami setiap langkah.</strong><br>
+  Visualisasi Python interaktif di browser, dalam bahasa Indonesia.
+</p>
 
-**Untuk mengedit** gunakan Node.js 22.12 atau lebih baru beserta npm. Instalasi pertama perlu internet. Buka folder proyek di VS Code, buka terminal, lalu jalankan
+<p align="center">
+  <a href="#coba-demo">Coba demo</a> ·
+  <a href="#jelajahi-fitur">Jelajahi fitur</a> ·
+  <a href="#riwayat-dan-privasi">Riwayat dan privasi</a> ·
+  <a href="#di-balik-aluri">Di balik aluri</a>
+</p>
 
-```sh
-npm ci
-npm run dev
+---
+
+## Kalau `x = 5`, kok keluar `15`?
+
+```python
+def mesin(angka):
+    print(angka)
+
+x = 5
+mesin(x + 10)
+mesin(x)
 ```
 
-Buka alamat lokal yang dicetak Vite. Setelah mengubah struktur komponen atau animasi, muat ulang halaman jika tampilan belum sesuai. Hentikan server dengan Ctrl+C.
+Fungsi `mesin` dipanggil dua kali. Panggilan pertama mencetak `15`. **Menurutmu, panggilan kedua mencetak berapa?**
 
-**Untuk melihat paket yang sudah jadi** cukup gunakan salah satu perintah berikut jika Python tersedia. Cara ini tidak memerlukan npm.
+<details>
+<summary><strong>Buka jawaban dan ikuti alurnya</strong></summary>
 
-```sh
-# Windows
-py -m http.server 8000 --bind 127.0.0.1 --directory dist
+Panggilan kedua mencetak **5**. Ekspresi `x + 10` menghasilkan nilai baru untuk parameter `angka`. Nilai `x` sendiri tetap `5`.
 
-# macOS atau Linux
-python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+| Langkah demo | Yang terjadi | Output sejauh ini |
+| :--- | :--- | :--- |
+| 02 | Python menyimpan `x = 5`. | Kosong |
+| 03 | Python menghitung `x + 10`. | Kosong |
+| 04 | Di dalam `mesin`, parameter `angka` menerima `15`. | Kosong |
+| 05 | `print(angka)` mencetak nilai pertama. | `15` |
+| 06 | Fungsi selesai. Variabel lokal `angka` hilang dari tabel. | `15` |
+| 07–09 | `mesin(x)` menerima `5`, lalu mencetaknya di baris baru. | `15` lalu `5` |
+
+Coba ubah `mesin(x + 10)` menjadi dua baris berikut.
+
+```python
+x = x + 10
+mesin(x)
 ```
 
-Buka [aluri lokal](http://127.0.0.1:8000/). Gunakan server HTTP agar modul JavaScript, font dan berkas WebAssembly bisa dimuat. Membuka `index.html` dengan klik ganda tidak didukung.
+Pertahankan `mesin(x)` di baris terakhir. Kali ini kedua panggilan mencetak `15` karena hasil penjumlahan disimpan kembali ke `x`.
 
-## Coba satu program
+</details>
 
-1. Klik **Explore**. Ikuti tur atau pilih **Lewati tur**.
-2. Buka **Edit Kode**, lalu ganti contoh dengan kode ini.
+## Coba demo
+
+1. Pilih **Explore**, lalu buka **Contoh → Fungsi dan parameter**.
+2. Tekan **Lanjut** sampai **Langkah 04**. Sorotan berpindah dari baris 5 ke baris 1. Di tabel, `x` berada di lingkup **Global** dan `angka` berada di dalam **mesin()**.
+3. Perhatikan **Output**. Tekan **Lanjut** sekali, lalu **Kembali**. Nilai `15` sudah ada di tabel pada kedua langkah. Di Output, angka itu baru muncul saat `print(angka)` berjalan.
+
+> **Mau menguji tebakanmu?** Aktifkan **Mode Prediksi** sebelum menekan **Lanjut**. aluri akan berhenti sebelum `print()` menampilkan hasil baru. Masukkan tebakanmu dan pilih **Cek Jawaban**.
+
+### Eksperimen di editor
+
+Pilih **Edit Kode**, tempel program berikut, lalu klik **Visualisasikan Kode**.
 
 ```python
 def ganda(n):
@@ -37,75 +75,108 @@ def ganda(n):
 print(ganda(21))
 ```
 
-3. Klik **Visualisasikan Kode**. Lanjutkan sampai pemanggilan fungsi dan lihat nilai lokal `n`. Output menjadi `42` saat `print` berjalan.
-4. Gunakan **Kembali** atau geser timeline untuk melihat langkah sebelumnya. Buka **Riwayat** untuk mengedit kode yang sudah dijalankan.
+Ikuti sorotan sampai masuk ke `ganda`. Di sana, `n` bernilai `21`. Setelah fungsi mengembalikan `42`, Python melanjutkan ke `print` dan menampilkan hasilnya.
 
-## Hosting sendiri
+## Jelajahi fitur
 
-Jika belum mengedit proyek, folder `dist/` sudah siap. Setelah ada perubahan, buat ulang dengan
+| Yang ingin kamu tahu | Coba di aluri |
+| :--- | :--- |
+| Kenapa baris yang sama disorot lagi? | Buka **Contoh → Perulangan**, lalu geser penanda di garis waktu. Setiap iterasi punya langkah sendiri. |
+| Kenapa satu cabang dilewati? | Buka **Percabangan** dan lihat hasil pengujian kondisi. |
+| Variabel ini milik fungsi yang mana? | Baca kolom **Scope** untuk melihat di mana variabel tersedia. **Call Stack** menunjukkan urutan fungsi yang masih aktif. |
+| Di mana dua program mulai berbeda? | Pilih **Pengaturan → Bandingkan Kode** untuk menelusuri dua versi berdampingan pada nomor langkah yang sama. |
+| Apa yang terjadi sebelum program gagal? | Buka **Contoh → Telusuri error**. Dari baris yang gagal, mundur untuk memeriksa nilai sebelumnya. |
 
-```sh
-npm run build
-npm run preview
-```
+Menu **Contoh** berisi delapan program. Coba **Rekursi** untuk melihat fungsi memanggil dirinya sendiri, atau **Input pengguna** untuk memasukkan jawaban saat program berjalan. Buka **Panduan** untuk melihat cara membaca setiap panel.
 
-Uji URL yang ditampilkan sebelum mengunggah. Server preview hanya untuk pengujian lokal.
+### Pintasan keyboard
 
-- **Hosting berkas statis atau cPanel** — unggah seluruh isi `dist/` ke direktori situs, misalnya `public_html/aluri/`. Pastikan `index.html`, `assets/`, `fonts/` dan `runtime/` berada pada tingkat yang sama. Gunakan alamat berakhiran garis miring jika dipasang di subfolder.
-- **Hosting dengan build dari Git** — jadikan folder yang berisi `package.json` sebagai root proyek. Gunakan Node.js 22.12+ dengan perintah instalasi `npm ci`, perintah build `npm run build` dan direktori keluaran `dist`. Folder hasil build diabaikan Git karena bisa dibangun ulang. Sertakan `public/runtime/` saat mengunggah sumber.
-- Aktifkan HTTPS. Sajikan `.wasm` sebagai `application/wasm`. Jika Python gagal dimuat, periksa apakah `runtime/pyodide.asm.wasm`, `runtime/python_stdlib.zip` dan `runtime/pyodide-lock.json` bisa diambil tanpa dialihkan ke HTML. Hosting harus mendukung ukuran berkas WASM sekitar 10 MB.
-- Bila host memakai Content Security Policy ketat, verifikasi dukungan iframe sandbox, Worker berbasis blob dan WebAssembly. Periksa pesan konsol sebelum menyesuaikan kebijakan. Pertahankan isolasi iframe dan pembatasan jaringan pada mesin Python.
-- Jalankan kembali contoh di atas di alamat akhir. Cek juga Panduan, logo, tombol Riwayat dan tampilan ponsel. Mengunggah paket tidak mengubah versi aluri di alamat sebelumnya.
+| Tombol | Fungsi |
+| :--- | :--- |
+| <kbd>←</kbd> / <kbd>→</kbd> | Mundur atau maju satu langkah |
+| <kbd>Spasi</kbd> | Putar atau jeda penelusuran |
+| <kbd>Ctrl</kbd> + <kbd>Enter</kbd> atau <kbd>⌘</kbd> + <kbd>Enter</kbd> | Jalankan kode saat mengedit |
+
+Saat kursor berada di editor, tombol panah dan spasi tetap berfungsi untuk mengetik.
 
 ## Riwayat dan privasi
 
-Riwayat aktif secara default. Buka **Riwayat → Simpan riwayat** untuk mengatur penyimpanan. Gunakan **Hapus riwayat** lalu konfirmasi untuk menghapus daftar lama. Mematikan sakelar hanya menghentikan penambahan kode baru. Kode yang sedang terlihat di editor tetap ada sampai diganti atau halaman dimuat ulang.
+aluri menyimpan hingga **18 program unik terbaru** di profil browser yang kamu pakai. Riwayat aktif secara bawaan. Kode yang sama kembali ke urutan teratas. Draf yang belum dijalankan tidak disimpan otomatis.
 
-- Aplikasi menyimpan hingga 18 kode unik terbaru, beserta label dan waktu, dalam `localStorage` dengan kunci `jejak.history`. Kode yang sama pindah ke urutan teratas. Draf yang belum dijalankan tidak disimpan otomatis.
-- Preferensi ada di `aluri.history.enabled`. Tema, tur, kecepatan dan ukuran teks memakai kunci terpisah. Tombol hapus riwayat tidak mereset preferensi.
-- Data berlaku per profil browser dan origin, yaitu gabungan protokol, host dan port. Tab dengan origin yang sama memakai penyimpanan yang sama. Dua subfolder di origin yang sama juga berbagi data jika kuncinya sama. Gunakan subdomain terpisah untuk membedakan dua instalasi.
-- Pengunjung yang memakai browser atau profil berbeda memiliki riwayat sendiri. Pemilik situs tidak menerima daftar kode lewat aplikasi ini. Tidak ada login atau sinkronisasi lintas perangkat. Riwayat di alamat lama tidak tersalin saat situs pindah domain atau dijalankan di localhost.
-- Kode tersimpan sebagai teks biasa. Hindari kata sandi, token dan data pribadi. Orang lain yang memakai profil browser yang sama dapat melihat riwayat. Untuk perangkat bersama, matikan penyimpanan sebelum menjalankan kode, hapus riwayat yang tak lagi dibutuhkan dan muat ulang halaman setelah selesai.
-- Jika browser menolak penyimpanan atau kuota penuh, aplikasi memberi pemberitahuan dan dapat memakai memori halaman. Perubahan sementara dapat hilang begitu halaman dimuat ulang. Data juga dapat hilang jika data situs dibersihkan atau sesi privat berakhir.
+- **Hentikan penyimpanan** dengan mematikan **Riwayat → Simpan riwayat**. Daftar lama tetap ada.
+- **Bersihkan daftar** lewat **Riwayat → Hapus riwayat**, lalu konfirmasi. Kode di editor tetap terlihat sampai diganti atau halaman dimuat ulang.
+- **Di komputer bersama**, matikan penyimpanan sebelum menjalankan kode. Hapus riwayat yang sudah tidak diperlukan dan muat ulang halaman setelah selesai. Siapa pun yang memakai profil browser itu bisa membaca kode yang tersimpan sebagai teks biasa.
 
-Bacaan lebih lanjut ada di [MDN tentang localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage).
+Hindari memasukkan kata sandi, token, atau data pribadi. aluri tidak mengirim kode, jawaban `input()`, output, atau riwayat ke server. Riwayat tidak disinkronkan antarperangkat.
 
-## Peta proyek
+<details>
+<summary><strong>Di mana data disimpan?</strong></summary>
 
-| Lokasi | Fungsi |
-| --- | --- |
-| `index.html` dan `src/main.jsx` | Metadata HTML, pemuatan CSS dan pemasangan aplikasi React |
-| `src/App.jsx` dan `src/components/` | Navbar, logo, intro, editor, Panduan, tur dan panel pilihan kode |
-| `src/styles/` | CSS antarmuka, tema dan animasi. Tailwind CSS 4 memakai awalan `tw:` agar gaya lama tetap konsisten |
-| `src/controller.jsx` | Pengendali editor, timeline, prediksi, perbandingan dan dialog |
-| `src/intro.js` dan `src/guide.js` | Gerakan logo, animasi saat menggulir, navigasi dan tur |
-| `src/history.js` | Penyimpanan lokal, sakelar, sinkronisasi antartab dan batas riwayat |
-| `src/engine/trace.py` | Kode Python untuk melacak baris, cakupan variabel, output dan error |
-| `src/engine/runner.js`, `frame.js`, `worker.js` | Penyiapan runtime dan eksekusi Python di browser |
-| `src/data/examples.json` | Contoh dan rekaman langkah demo. Gunakan daftar langkah kosong untuk contoh baru yang harus dibuka di editor |
-| `public/` | Runtime Pyodide, font lokal, ikon dan lisensi |
-| `tests/` | Tes riwayat dengan Node dan tes mesin dengan Python |
+aluri menggunakan [localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage). Kunci `jejak.history` berisi kode, label, dan waktu. Kunci `aluri.history.enabled` menyimpan pilihan untuk mengaktifkan riwayat. Menghapus riwayat mempertahankan pilihan tema, tur, kecepatan, dan ukuran teks.
 
-React menyusun tampilan dan mengelola menu. Pengendali JavaScript memperbarui elemen secara langsung untuk penyorotan, timeline dan animasi. Pertahankan ID elemen ketika mengubah struktur, atau sesuaikan juga pengendalinya.
+Tab dan subfolder dengan protokol, nama host, dan port yang sama berbagi penyimpanan dalam satu profil browser. Jika salah satu dari ketiganya berubah atau kamu berganti profil, daftar lama tidak ikut berpindah.
 
-## Cara kerja dan batasan
+Jika penyimpanan diblokir atau penuh, aluri memberi tahu pengguna dan dapat menyimpan perubahan sementara di memori halaman. Perubahan itu bisa hilang saat halaman dimuat ulang. Membersihkan data situs atau mengakhiri sesi privat juga dapat menghapus riwayat.
 
-- Python berjalan di browser melalui Pyodide 0.27.7 dan WebAssembly. Pengunjung tidak perlu memasang Python. Hosting hanya menyajikan berkas statis. Tidak diperlukan server Python, API key, atau database.
-- Kode editor berjalan dalam Web Worker di iframe sandbox. Aplikasi tidak mengunggah kode, jawaban input, output, atau riwayat ke server. Gunakan mesin ini untuk pembelajaran. Hindari menjalankan `trace_code` langsung pada server yang menerima kode pengunjung.
-- Mesin menyimpan cuplikan keadaan untuk setiap langkah. Tombol Kembali menampilkan cuplikan lama. Contoh berlabel Demo memakai langkah yang sudah direkam. Visualisasi dari editor memakai runtime Python sesungguhnya.
-- Batas bawaan mencakup 18.000 karakter sumber, sekitar 600 langkah, 40 tingkat pemanggilan, 20 masukan, 16.000 karakter output dan batas waktu. Paket ini menyediakan pustaka standar bawaan Pyodide. Pemasangan paket tambahan dan akses jaringan dari kode pengguna tidak didukung.
-- Saat `input()` membutuhkan jawaban, program dijalankan ulang dari awal dengan daftar jawaban sebelumnya. Kode acak atau berbasis waktu dapat memberi hasil berbeda. Batas waktu dan langkah tidak menjamin batas penggunaan memori. Hindari alokasi data besar.
-- Aset Python berukuran sekitar 13 MB sebelum kompresi. Pemuatan pertama dapat lebih lama. Semua aset runtime diambil dari lokasi hosting aplikasi sendiri.
+</details>
 
-## Pengujian pengembang
+## Di balik aluri
 
-Jalankan `npm test` untuk menguji perilaku penyimpanan. Tes Python berikut opsional dan memakai Python 3.12 dengan pustaka standar, tanpa paket pip tambahan. Hanya gunakan contoh yang kamu percayai untuk pengujian lokal.
+**React** menyusun tampilan dan menu. **Vite** mengemas aplikasi. **JavaScript** mengatur sorotan kode, garis waktu, dan animasi. **Pyodide** menjalankan Python di browser melalui WebAssembly.
+
+Contoh berlabel **Demo** memakai rekaman langkah yang sudah disiapkan. Kode dari editor dijalankan langsung. Setiap langkah menyimpan keadaan program saat itu, termasuk variabel dan output. Saat kamu menekan **Kembali**, aluri membuka kembali keadaan tersebut tanpa menjalankan ulang program.
+
+<details>
+<summary><strong>Mesin Python dan batas eksekusi</strong></summary>
+
+Python berjalan melalui Pyodide 0.27.7 dalam Web Worker di iframe dengan sandbox. Aset runtime lokal berukuran sekitar 13 MB sebelum kompresi, sehingga pemuatan pertama bisa memakan waktu lebih lama.
+
+| Sumber daya | Batas bawaan |
+| :--- | ---: |
+| Karakter kode | 18.000 |
+| Langkah penelusuran | sekitar 600 |
+| Panggilan bertingkat | 40 |
+| Jawaban `input()` | 20 |
+| Karakter output | 16.000 |
+
+Ada batas waktu eksekusi. Batas waktu dan jumlah langkah tidak membatasi penggunaan memori secara menyeluruh. Hindari alokasi data besar. Pustaka standar yang tersedia mengikuti paket Pyodide. Pemasangan paket tambahan dan akses jaringan dari kode pengguna tidak didukung.
+
+Saat program meminta `input()`, aluri menjalankannya kembali dari awal dengan jawaban yang sudah diberikan. Kode yang memakai angka acak atau waktu saat ini bisa menghasilkan nilai berbeda.
+
+</details>
+
+<details>
+<summary><strong>Peta proyek</strong></summary>
+
+| Lokasi | Isi |
+| :--- | :--- |
+| `index.html` dan `src/main.jsx` | Metadata, pemuatan CSS, dan titik masuk React |
+| `src/App.jsx` dan `src/components/` | Navigasi, logo, intro, editor, panduan, tur, dan menu |
+| `src/styles/` | Tampilan, tema, dan animasi. Tailwind CSS 4 memakai awalan `tw:` |
+| `src/controller.jsx` | Kontrol editor, garis waktu, prediksi, perbandingan, dan dialog |
+| `src/intro.js` dan `src/guide.js` | Gerakan logo, animasi saat menggulir, navigasi, dan tur |
+| `src/history.js` | Riwayat lokal, preferensi, dan pembaruan antartab |
+| `src/engine/trace.py` | Pelacakan baris, variabel, output, dan error |
+| `src/engine/runner.js`, `frame.js`, `worker.js` | Penyiapan dan eksekusi Python di browser |
+| `src/data/examples.json` | Program contoh dan rekaman langkah demo |
+| `public/` | Runtime Pyodide, font, ikon, dan lisensi |
+| `tests/` | Pengujian riwayat dan mesin Python |
+
+Pengendali JavaScript memakai ID elemen untuk menyorot baris dan memperbarui tampilan. Jika ID berubah, sesuaikan juga pengendalinya. Gunakan daftar langkah kosong untuk contoh yang ingin langsung dibuka di editor.
+
+</details>
+
+<details>
+<summary><strong>Pengujian dan atribusi</strong></summary>
+
+Jalankan `npm test` untuk memeriksa riwayat. Pengujian mesin memakai Python 3.12 dan pustaka standar. Gunakan contoh tepercaya saat menguji mesin secara langsung.
 
 ```sh
 python3 -m unittest discover -s tests -v
 ```
 
-Pada Windows gunakan `py` sebagai pengganti `python3`. Perintah `npm run format` merapikan berkas web dengan Prettier. Edit sumber lalu jalankan build kembali setiap selesai mengubah proyek.
+Di Windows, ganti `python3` dengan `py`. Perintah `npm run format` merapikan kode antarmuka dengan Prettier.
 
-Informasi atribusi tersedia di `public/licenses/`, `public/fonts/`, `public/icons-LICENSE.txt` serta `public/runtime/NOTICE.txt`. Pertahankan berkas ini saat menerbitkan situs.
+Lisensi dan atribusi tersedia di `public/licenses/`, `public/fonts/`, `public/icons-LICENSE.txt`, dan `public/runtime/NOTICE.txt`.
 
+</details>
