@@ -944,7 +944,7 @@ export function mountAluri() {
         stop()
         advance()
       }
-      if (e.code === 'Space' && e.target.tagName !== 'BUTTON') {
+      if (e.code === 'Space' && !e.target.matches('button, a')) {
         e.preventDefault()
         play()
       }

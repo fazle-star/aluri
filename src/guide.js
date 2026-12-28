@@ -1,4 +1,5 @@
-'use strict'
+import { isGuide, setRoute } from './routes.js'
+import { updateHead } from './seo.js'
 export function installGuide({
   $,
   on,
@@ -530,7 +531,6 @@ export function installGuide({
     hint('Langkah 6. Fungsi selesai dan Python kembali ke baris 5. Output 15 tetap ada.')
   })
   // Route changes do not unload the editor or run the user's code again.
-  const guideRoute = () => location.hash === '#panduan'
   const switchTab = (guide) => {
     $('workspace').hidden = guide
     page.hidden = !guide
@@ -541,7 +541,7 @@ export function installGuide({
       if (active) b.setAttribute('aria-current', 'page')
       else b.removeAttribute('aria-current')
     }
-    document.title = (guide ? 'Panduan aluri' : 'aluri') + ' — Visualisasi Python'
+    updateHead(guide)
   }
   // Animate the live panels in place. Swap the layout and its scroll position
   // only while the paper layer is opaque, keeping the navbar above both pages.
@@ -708,23 +708,23 @@ export function installGuide({
       stop()
       if (page.hidden) returnY = scrollY
     }
-    if (changeURL && guide !== guideRoute()) {
-      if (guide && !motion) window.history.pushState({ aluriGuide: true }, '', '#panduan')
-      else
-        window.history.replaceState(
-          guide ? { aluriGuide: true } : null,
-          '',
-          location.pathname + location.search + (guide ? '#panduan' : ''),
-        )
-    }
+    if (changeURL && guide !== isGuide()) setRoute(guide, guide && !motion)
     shiftPage(guide, after, animated)
   }
   on('guideTab', () => navigate(true))
   header.addEventListener(
     'click',
     (e) => {
-      const b = e.target.closest('button')
+      const b = e.target.closest('button, a')
       if (!b) return
+      if (b.tagName === 'A') {
+        // Let the browser open real links in a new tab for modified clicks.
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) {
+          e.stopPropagation()
+          return
+        }
+        e.preventDefault()
+      }
       if (b.id === 'logo') {
         e.stopImmediatePropagation()
         // Leave the visible page in place, fading any picker in the same beat.
@@ -736,7 +736,7 @@ export function installGuide({
           motion.guide = !page.hidden
           motion.finish(false)
         }
-        if (guideRoute()) window.history.replaceState(null, '', location.pathname + location.search)
+        if (isGuide()) setRoute(false)
         stop()
         if (page.hidden) aluri.open()
         else {
@@ -780,10 +780,12 @@ export function installGuide({
   })
   const route = () => {
     if (getMenu()) close()
-    if (!$('intro').open) navigate(guideRoute(), firstTime, false)
+    if (location.hash === '#panduan') setRoute(true)
+    if (isGuide() && $('intro').open) $('intro').close()
+    if (!$('intro').open) navigate(isGuide(), firstTime, false)
   }
   if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
-  window.addEventListener('hashchange', route)
+  window.addEventListener('popstate', route)
   window.addEventListener('resize', () => {
     motion?.finish()
     measure()
@@ -800,6 +802,7 @@ export function installGuide({
     measure()
     place()
   })
-  if (guideRoute()) navigate(true, null, false, false)
+  if (location.hash === '#panduan') setRoute(true)
+  if (isGuide()) navigate(true, null, false, false)
   else $('editorTab').setAttribute('aria-current', 'page')
 }
