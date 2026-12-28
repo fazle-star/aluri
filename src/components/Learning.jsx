@@ -1,6 +1,8 @@
+import { AI_ENABLED } from '../ai-public-config.js'
 import { useState, useRef, useEffect } from 'react'
 import Icon from './Icon.jsx'
 import { describeTerm, stepSummary, questionsFor, matchQuestion } from '../learning.js'
+import AiTutor from './AiTutor.jsx'
 
 export function StepHelp({ info, open, onToggle, goTo, returnTo, ask, step }) {
   const [all, setAll] = useState(false)
@@ -52,7 +54,7 @@ export function StepHelp({ info, open, onToggle, goTo, returnTo, ask, step }) {
                         >
                           Baris {term.origin.line}
                           {term.origin.line !== term.origin.index + 1
-                            ? ' · langkah ' + (term.origin.index + 1)
+                            ? ' Ãƒâ€šÃ‚Â· langkah ' + (term.origin.index + 1)
                             : ''}
                           <Icon name="corner-down-right" />
                         </button>
@@ -84,7 +86,7 @@ export function StepHelp({ info, open, onToggle, goTo, returnTo, ask, step }) {
         {open && returnTo && (
           <button className="return-trace" onClick={returnTo.run}>
             <Icon name="undo-2" />
-            Kembali ke baris {returnTo.line} · langkah {returnTo.step}
+            Kembali ke baris {returnTo.line} Ãƒâ€šÃ‚Â· langkah {returnTo.step}
           </button>
         )}
       </div>
@@ -92,27 +94,36 @@ export function StepHelp({ info, open, onToggle, goTo, returnTo, ask, step }) {
   )
 }
 
-export function Questions({ info, step, pos, nextLine }) {
+export function Questions({ info, step, pos, nextLine, snippet, program }) {
   const [active, setActive] = useState(0)
   const [query, setQuery] = useState('')
+  const [submitted, setSubmitted] = useState('')
+  const [scope, setScope] = useState('step')
+  const [responses, setResponses] = useState([])
   const [missing, setMissing] = useState(false)
   const questions = questionsFor(info, step, nextLine)
   const list = useRef(null)
+
   function find(e) {
     e.preventDefault()
-    const match = matchQuestion(questions, query)
-    setMissing(match < 0)
+    if (!query.trim()) return
+    const match = scope === 'global' ? -1 : matchQuestion(questions, query)
+    setSubmitted(query.trim())
+    setMissing(scope === 'step' && match < 0)
     if (match < 0) return
     setActive(match)
-    requestAnimationFrame(() => list.current?.querySelector('[aria-expanded="true"]')?.focus())
+    requestAnimationFrame(() =>
+      list.current?.querySelector('[aria-expanded="true"]')?.focus()
+    )
   }
+
   return (
     <div className="question-list" ref={list}>
       <div className="aid-kicker">
-        <Icon name="route" /> Langkah {pos + 1} <span>·</span> Baris {step.n}
+        <Icon name="route" /> Langkah {pos + 1} <span>/</span> Baris {step.n}
         <em>Di perangkat ini</em>
       </div>
-      <p className="aid-prompt">Pilih pertanyaan tentang langkah ini.</p>
+      <p className="aid-prompt">Pilih pertanyaan atau tulis pertanyaanmu.</p>
       {questions.map(([q, a], i) => (
         <div className="qa" key={q}>
           <button
@@ -120,28 +131,45 @@ export function Questions({ info, step, pos, nextLine }) {
             aria-controls={'qa-' + i}
             onClick={() => {
               setMissing(false)
+              setSubmitted('')
               setActive(i === active ? -1 : i)
             }}
           >
             {q}
             <Icon name="chevron-down" />
           </button>
-          <p id={'qa-' + i} hidden={active !== i}>
-            {a}
-          </p>
+          <p id={'qa-' + i} hidden={active !== i}>{a}</p>
         </div>
       ))}
+      {AI_ENABLED && (
+        <div className="ai-scope">
+          <span className="ai-scope-label">Konteks pertanyaan</span>
+          <div className="ai-scope-options" role="group" aria-label="Konteks pertanyaan">
+            <button type="button" aria-pressed={scope === 'step'} onClick={() => {
+              setScope('step')
+              setSubmitted('')
+              setMissing(false)
+            }}>Langkah aktif</button>
+            <button type="button" aria-pressed={scope === 'global'} onClick={() => {
+              setScope('global')
+              setSubmitted('')
+              setMissing(false)
+            }}>Seluruh kode <span>AI</span></button>
+          </div>
+        </div>
+      )}
       <form className="free-question" role="search" onSubmit={find}>
         <input
-          aria-label="Cari pertanyaan di langkah ini"
+          aria-label="Tanya tentang kode"
           value={query}
-          onChange={(e) => {
+          onChange={e => {
             setMissing(false)
+            setSubmitted('')
             setQuery(e.target.value)
           }}
-          placeholder="Cari nama, angka, atau topik…"
+          placeholder="Tanya tentang kode..."
           autoComplete="off"
-          maxLength={160}
+          maxLength={500}
         />
         <button aria-label="Cari penjelasan" disabled={!query.trim()}>
           <Icon name="arrow-right" />
@@ -149,16 +177,45 @@ export function Questions({ info, step, pos, nextLine }) {
       </form>
       {missing && (
         <p role="status" className="aid-note">
-          Topik ini belum ada di langkah ini. Coba kata yang ada di daftar pertanyaan.
+          Belum ada jawaban lokal yang cocok.
         </p>
       )}
       <small>
-        Jawaban disusun dari rekaman langkah di browser ini. Pencarian hanya mencakup daftar di
-        atas. Kode tidak dikirim ke layanan AI.
+        Jawaban lokal tidak mengirim kode. AI bersifat opsional dan hanya
+        mengirim konteks setelah kamu menyetujuinya.
       </small>
+      {responses.length > 0 && (
+        <section style={{ marginTop: 14 }} aria-label="Riwayat penjelasan AI">
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center', marginBottom: 6 }}>
+            <strong>Penjelasan sebelumnya</strong>
+            <button className="outline" type="button" onClick={() => setResponses([])}>Hapus</button>
+          </div>
+          {responses.map((entry, i) => (
+            <article key={i} className="qa" style={{ padding: 12, marginBottom: 8 }}>
+              <small>{entry.scope === 'global' ? 'Seluruh kode' : 'Langkah aktif'} / AI</small>
+              <p style={{ fontWeight: 650 }}>{entry.question}</p>
+              <p style={{ whiteSpace: 'pre-wrap' }}>{entry.answer}</p>
+            </article>
+          ))}
+        </section>
+      )}
+      {AI_ENABLED && submitted && (
+        <AiTutor
+          key={scope + submitted}
+          info={info}
+          step={step}
+          pos={pos}
+          snippet={snippet}
+          question={submitted}
+          scope={scope}
+          program={program}
+          onAnswer={entry => setResponses(previous => [...previous, entry].slice(-12))}
+        />
+      )}
     </div>
   )
 }
+
 
 export function Guess({ line, step, snippet, expected, hints, advance, disable }) {
   const [answer, setAnswer] = useState('')
@@ -198,7 +255,7 @@ export function Guess({ line, step, snippet, expected, hints, advance, disable }
     <form id="guessForm" onSubmit={submit} autoComplete="off">
       <div className="aid-kicker">
         <Icon name="route" />
-        Langkah {step} <span>·</span> Baris {line} <em>Output dijeda</em>
+        Langkah {step} <span>Ãƒâ€šÃ‚Â·</span> Baris {line} <em>Output dijeda</em>
       </div>
       <h3>Apa yang akan dicetak?</h3>
       <pre className="predict-code">
@@ -269,32 +326,32 @@ export function Guess({ line, step, snippet, expected, hints, advance, disable }
 }
 
 export function Support() {
+  const [ready, setReady] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const qrUrl = '/qris.png'
   return (
     <div className="support-info">
-      <p>
-        Kalau aluri membantumu belajar, kamu bisa ikut mendukung pengembangannya. Semua fitur inti
-        tetap gratis.
-      </p>
-      <div className="qr-placeholder" aria-label="Tempat gambar QRIS, belum tersedia">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 64 64"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M7 20V9h11m28 0h11v11M7 44v11h11m28 0h11V44M18 26h24v8c0 6-4 10-10 10h-4c-6 0-10-4-10-10zM42 27h3a5 5 0 0 1 0 10h-3M25 17v3m9-3v3" />
-        </svg>
-        <strong>QRIS belum aktif</strong>
-        <span>Pratinjau</span>
-      </div>
-      <button className="outline" disabled>
-        <Icon name="save" />
-        Simpan gambar QR
-      </button>
-      <small>Dukungan bersifat sukarela. Belum ada pembayaran yang bisa dilakukan di sini.</small>
+      <p>Kalau aluri membantumu belajar, dukungan sukarela membantu pengembangannya. Semua fitur inti tetap gratis.</p>
+      {!failed ? (
+        <img
+          className="support-qr"
+          src={qrUrl}
+          alt="QRIS GoPay Merchant untuk dukungan aluri"
+          width="1200"
+          height="1700"
+          onLoad={() => setReady(true)}
+          onError={() => { setFailed(true); setReady(false) }}
+        />
+      ) : (
+        <p role="status">Gambar QRIS belum tersedia. Silakan coba lagi nanti.</p>
+      )}
+      {ready && (
+        <a className="outline support-download" href={qrUrl} download="aluri-qris.png">
+          <Icon name="save" />
+          Simpan gambar QRIS
+        </a>
+      )}
+      <small>Scan dengan aplikasi pembayaran yang mendukung QRIS, atau simpan gambar dan buka dari aplikasi pembayaran. Pastikan nama penerima cocok sebelum membayar. Tidak ada nominal minimum dari aluri dan dukungan bersifat sukarela.</small>
     </div>
   )
 }

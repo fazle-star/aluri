@@ -1,3 +1,4 @@
+import { AI_ENABLED } from '../ai-public-config.js'
 import Icon from './Icon.jsx'
 export default function GuidePage() {
   return (
@@ -249,6 +250,7 @@ export default function GuidePage() {
             </div>
           </div>
           <div className="gEnd">
+            {AI_ENABLED && <p>Tanya aluri bersifat opsional: hanya pertanyaan dan konteks yang kamu setujui dikirim ke Cloudflare AI. Hindari data sensitif. Eksekusi dan hint lokal tetap berjalan di perangkatmu.</p>}
             <h2>
               Giliranmu menelusuri kode<span>.</span>
             </h2>

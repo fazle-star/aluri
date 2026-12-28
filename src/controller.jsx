@@ -375,7 +375,7 @@ export function mountAluri() {
             '</td><td class="' +
             (changed ? 'changed' : '') +
             '">' +
-            (changed && old !== undefined ? '<small>' + esc(old) + ' → </small>' : '') +
+            (changed && old !== undefined ? '<small>' + esc(old) + ' â†’ </small>' : '') +
             esc(v) +
             '</td><td>' +
             esc(scope) +
@@ -480,8 +480,8 @@ export function mountAluri() {
       icon('lightbulb') +
       (nextLine
         ? prediction
-          ? 'Prediksi sebelum baris ' + nextLine + ' · langkah ' + (future + 1)
-          : 'Aktifkan prediksi · baris ' + nextLine
+          ? 'Prediksi sebelum baris ' + nextLine + ' Â· langkah ' + (future + 1)
+          : 'Aktifkan prediksi Â· baris ' + nextLine
         : 'Tidak ada prediksi berikutnya')
     cue.setAttribute('aria-pressed', String(prediction))
     cue.title = prediction ? 'Matikan Mode Prediksi' : 'Aktifkan Mode Prediksi'
@@ -532,7 +532,7 @@ export function mountAluri() {
           showPanel(
             'Masih bingung?',
             'learning-panel',
-            <Questions info={info} step={step} pos={pos} nextLine={nextLine} />,
+            <Questions info={info} step={step} pos={pos} nextLine={nextLine} snippet={program.split('\n')[step.n - 1] ?? ''} program={program} />,
           )
         }
       />,
@@ -904,7 +904,7 @@ export function mountAluri() {
             return (
               '<div><h3>Kode ' +
               (j ? 'B' : 'A') +
-              ' · ' +
+              ' Â· ' +
               Math.min(i + 1, t.length) +
               '/' +
               t.length +
@@ -925,9 +925,9 @@ export function mountAluri() {
               '</h3><div class="comparedDesc">' +
               esc(s.desc) +
               '</div><h3>Variabel</h3><div class="comparedDesc">' +
-              esc(s.rows.map((r) => r[0] + ' = ' + r[1]).join(', ') || '—') +
+              esc(s.rows.map((r) => r[0] + ' = ' + r[1]).join(', ') || 'â€”') +
               '</div><h3>Output</h3><pre class="smallOut">' +
-              esc(s.detail || s.out || '—') +
+              esc(s.detail || s.out || 'â€”') +
               '</pre></div>'
             )
           })
@@ -995,7 +995,7 @@ export function mountAluri() {
           'eye',
           document.documentElement.dataset.theme === 'dark' ? 'Mode terang' : 'Mode gelap',
         ) +
-        item('supportMenu', 'circle-help', 'Dukung aluri', 'Sukarela · QRIS belum aktif') +
+        item('supportMenu', 'circle-help', 'Dukung aluri', 'Sukarela Â· QRIS belum aktif') +
         item('replay', 'circle-play', 'Lihat intro aluri'),
     )
     $('predictMenu').setAttribute('aria-pressed', prediction)
@@ -1007,7 +1007,7 @@ export function mountAluri() {
     on('keymap', () =>
       openBox(
         'Panduan singkat',
-        '<p><b>Editor</b> membuka kode untuk ditulis atau ditempel. Pilih <b>Visualisasikan Kode</b> untuk menjalankannya di browser.</p><p>Polanya mengikuti eksekusi Python. Satu baris bisa muncul beberapa kali. Setiap langkah menyimpan nilai variabel, output, dan urutan pemanggilan fungsi saat itu.</p><p><b>Scope</b> menunjukkan di mana variabel tersedia. <b>Call Stack</b> menunjukkan fungsi yang sedang berjalan dan siapa pemanggilnya.</p><p>Gunakan <code>←</code> dan <code>→</code> untuk berpindah langkah, <code>Spasi</code> untuk putar atau jeda dan <code>Ctrl + Enter</code> untuk menjalankan kode.</p><p class="muted">Demo memakai rekaman eksekusi contoh. Kode yang diedit dijalankan lewat Pyodide. Maksimal 600 langkah dan 40 panggilan bertingkat. Modul eksternal dan koneksi jaringan tidak tersedia. Untuk input, program diulang dengan jawaban yang sudah diberikan.</p>',
+        '<p><b>Editor</b> membuka kode untuk ditulis atau ditempel. Pilih <b>Visualisasikan Kode</b> untuk menjalankannya di browser.</p><p>Polanya mengikuti eksekusi Python. Satu baris bisa muncul beberapa kali. Setiap langkah menyimpan nilai variabel, output, dan urutan pemanggilan fungsi saat itu.</p><p><b>Scope</b> menunjukkan di mana variabel tersedia. <b>Call Stack</b> menunjukkan fungsi yang sedang berjalan dan siapa pemanggilnya.</p><p>Gunakan <code>â†</code> dan <code>â†’</code> untuk berpindah langkah, <code>Spasi</code> untuk putar atau jeda dan <code>Ctrl + Enter</code> untuk menjalankan kode.</p><p class="muted">Demo memakai rekaman eksekusi contoh. Kode yang diedit dijalankan lewat Pyodide. Maksimal 600 langkah dan 40 panggilan bertingkat. Modul eksternal dan koneksi jaringan tidak tersedia. Untuk input, program diulang dengan jawaban yang sudah diberikan.</p>',
       ),
     )
     on('themePanel', () => {
@@ -1031,7 +1031,7 @@ export function mountAluri() {
     openBox(
       'Mau menelusuri bahasa apa?',
       item('py', 'code-xml', 'Python', 'Tersedia di browser', icon('check')) +
-        '<button class="item" disabled>JavaScript · Segera hadir</button><button class="item" disabled>PHP · Segera hadir</button>',
+        '<button class="item" disabled>JavaScript Â· Segera hadir</button><button class="item" disabled>PHP Â· Segera hadir</button>',
     )
     on('py', () => {
       close()
