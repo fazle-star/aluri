@@ -94,6 +94,27 @@ export function StepHelp({ info, open, onToggle, goTo, returnTo, ask, step }) {
   )
 }
 
+// Render the tutor's common Markdown inline styles as React text, never raw HTML.
+function inlineCode(text) {
+  return text.split(/(`[^`\n]+`)/g).map((part, index) =>
+    part.startsWith('`') && part.endsWith('`') && part.length > 2
+      ? <code key={index}>{part.slice(1, -1)}</code>
+      : part
+  )
+}
+
+function formatAiAnswer(answer) {
+  return String(answer ?? '').split(/(`[^`\n]+`|\*\*[^\n]+?\*\*)/g).map((part, index) => {
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return <code key={index}>{part.slice(1, -1)}</code>
+    }
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={index}>{inlineCode(part.slice(2, -2))}</strong>
+    }
+    return part
+  })
+}
+
 export function Questions({ info, step, pos, nextLine, snippet, program }) {
   const [active, setActive] = useState(0)
   const [query, setQuery] = useState('')
@@ -194,7 +215,7 @@ export function Questions({ info, step, pos, nextLine, snippet, program }) {
             <article key={i} className="qa" style={{ padding: 12, marginBottom: 8 }}>
               <small>{entry.scope === 'global' ? 'Seluruh kode' : 'Langkah aktif'} / AI</small>
               <p style={{ fontWeight: 650 }}>{entry.question}</p>
-              <p style={{ whiteSpace: 'pre-wrap' }}>{entry.answer}</p>
+              <p style={{ whiteSpace: 'pre-wrap' }}>{formatAiAnswer(entry.answer)}</p>
             </article>
           ))}
         </section>
