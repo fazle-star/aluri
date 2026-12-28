@@ -1,3 +1,4 @@
+import { homePath, guidePath } from '../routes.js'
 import Brand from './Brand.jsx'
 import Icon from './Icon.jsx'
 export default function Navbar() {
@@ -21,10 +22,10 @@ export default function Navbar() {
             </button>
           </div>
           <nav id="nav">
-            <button id="editorTab" className="selected">
+            <a href={homePath} id="editorTab" className="selected">
               <Icon name="code-xml" />
               Editor
-            </button>
+            </a>
             <button
               id="examples"
               aria-expanded="false"
@@ -38,13 +39,13 @@ export default function Navbar() {
               <Icon name="history" />
               Riwayat
             </button>
-            <button id="guideTab">
+            <a href={guidePath} id="guideTab">
               <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="9.5" />
                 <path d="m16.2 7.8-2.7 5.7-5.7 2.7 2.7-5.7z" />
               </svg>
               Panduan
-            </button>
+            </a>
           </nav>
           <div className="right">
             <button id="predict" aria-pressed="false">

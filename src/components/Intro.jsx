@@ -89,7 +89,7 @@ export default function Intro() {
             <h2 id="introTitle" tabIndex="-1" autoFocus>
               <Brand />
             </h2>
-            <p id="introTag">Ikuti alur kode, pahami setiap langkah.</p>
+            <p id="introTag">Ikuti alur kode Python, pahami setiap langkah.</p>
             <button id="start" type="button">
               <svg
                 viewBox="0 0 24 24"
