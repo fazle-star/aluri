@@ -5,6 +5,7 @@
 @import './aluri.css';
 @import './guide.css';
 @import './history.css';
+@import './learning.css';
 @source "../components";
 #root {
   display: contents;
