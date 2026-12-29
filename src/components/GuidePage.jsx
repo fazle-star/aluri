@@ -42,6 +42,11 @@ function FeatureGuide() {
         Sudah bisa maju dan mundur satu langkah? Sekarang gunakan fitur berikut untuk mencari asal nilai, bertanya, menguji pemahaman, dan kembali ke kode yang pernah kamu pelajari.
       </p>
       <div className="tw:grid tw:grid-cols-1 tw:md:grid-cols-2 tw:gap-4 tw:md:gap-5">
+        <GuideCard icon="code-xml" title="Pseudocode" route="Editor → Pseudocode">
+          <p>Pilih tab <b>Pseudocode</b> setelah kode divisualisasikan. Perintah Python ditampilkan sebagai langkah logika, misalnya <code>total = harga * jumlah</code> menjadi <code>Tetapkan total ← harga * jumlah</code>.</p>
+          <p>Tekan Lanjut atau Kembali; sorotan mengikuti nomor baris asli, sementara variabel dan output tetap sama. Beralih ke <b>Python</b> untuk membaca syntax, lalu Edit Kode untuk mengubahnya.</p>
+          <p>Pseudocode dibuat dari struktur Python di browser, bukan AI. Sintaks yang belum didukung tetap ditampilkan sebagai Python.</p>
+        </GuideCard>
         <GuideCard icon="git-branch" title="Asal nilai" route="Penjelasan eksekusi → Asal nilai">
           <p>Buka <b>Contoh → Variabel dan operasi</b>. Maju ke baris <code>total = total - 2000</code>, lalu pilih Asal nilai.</p>
           <div className="tw:rounded-xl tw:p-4 tw:grid tw:gap-2" style={{ background: 'var(--shade)', color: 'var(--ink)' }}>

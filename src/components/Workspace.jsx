@@ -13,23 +13,41 @@ export default function Workspace() {
           <section className="editor" id="codePanel" aria-label="Kode Python">
             <div className="fileBar">
               <div className="filename">
-                <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
-                  <g id="half">
-                    <path
-                      fill="#5ca8df"
-                      d="M16 1C9 1 8 2.7 8 6v3h8v1H5c-3.4 0-5 2.2-5 6.5S2 23 5 23h2v-3a5 5 0 0 1 5-5h8c2.3 0 4-1.5 4-4V6c0-3.7-2-5-8-5"
-                    />
-                    <circle cx="12" cy="5" r="1.4" fill="#142328" />
-                  </g>
-                  <g transform="rotate(180 16 16)">
-                    <path
-                      fill="#ffda56"
-                      d="M16 1C9 1 8 2.7 8 6v3h8v1H5c-3.4 0-5 2.2-5 6.5S2 23 5 23h2v-3a5 5 0 0 1 5-5h8c2.3 0 4-1.5 4-4V6c0-3.7-2-5-8-5"
-                    />
-                    <circle cx="12" cy="5" r="1.4" fill="#142328" />
-                  </g>
-                </svg>
-                main.py<span id="demo">Demo</span>
+                <div className="codeViews" role="group" aria-label="Tampilan kode">
+                  <button
+                    type="button"
+                    id="pythonView"
+                    aria-pressed="true"
+                    title="Tampilkan kode Python"
+                  >
+                    <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+                      <g id="half">
+                        <path
+                          fill="#5ca8df"
+                          d="M16 1C9 1 8 2.7 8 6v3h8v1H5c-3.4 0-5 2.2-5 6.5S2 23 5 23h2v-3a5 5 0 0 1 5-5h8c2.3 0 4-1.5 4-4V6c0-3.7-2-5-8-5"
+                        />
+                        <circle cx="12" cy="5" r="1.4" fill="#142328" />
+                      </g>
+                      <g transform="rotate(180 16 16)">
+                        <path
+                          fill="#ffda56"
+                          d="M16 1C9 1 8 2.7 8 6v3h8v1H5c-3.4 0-5 2.2-5 6.5S2 23 5 23h2v-3a5 5 0 0 1 5-5h8c2.3 0 4-1.5 4-4V6c0-3.7-2-5-8-5"
+                        />
+                        <circle cx="12" cy="5" r="1.4" fill="#142328" />
+                      </g>
+                    </svg>
+                    <span>Python</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="pseudoView"
+                    aria-pressed="false"
+                    title="Tampilkan pseudocode"
+                  >
+                    Pseudocode
+                  </button>
+                </div>
+                <span id="demo">Demo</span>
               </div>
               <div className="tools">
                 <button id="edit">

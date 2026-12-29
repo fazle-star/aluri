@@ -1029,3 +1029,103 @@ input:focus-visible {
     --y: 27%;
   }
 }
+
+/* One shared code pane, two representations of the very same source lines. */
+.codeViews {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid #ffffff24;
+  background: #0b1426a1;
+}
+.codeViews button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 9px;
+  color: #aebdd0;
+  font:
+    600 0.82rem/1.35 Jakarta,
+    sans-serif;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.codeViews button svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.codeViews button[aria-pressed='true'] {
+  color: #fff6ef;
+  background: #ffffff16;
+  box-shadow: inset 0 0 0 1px #ffffff19;
+}
+.codeViews button:not(:disabled):hover {
+  color: #fff;
+  background: #ffffff1c;
+}
+.codeViews button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+.codeViews button:focus-visible {
+  outline: 2px solid #ff9689;
+  outline-offset: 1px;
+}
+.pseudoMode #lines {
+  width: 100%;
+  font-size: calc(clamp(0.94rem, 1.4vw, 1.2rem) * var(--scale, 1));
+}
+.pseudoMode .codeLine {
+  white-space: pre-wrap;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+.pseudoMode .codeLine > span:last-child {
+  min-width: 0;
+  padding-block: 2px;
+}
+.pseudoKeyword {
+  color: #97d5ff;
+  font-weight: 700;
+}
+@media (max-width: 1150px) {
+  .filename:has(.codeViews) {
+    gap: 5px;
+  }
+  .codeViews button {
+    padding-inline: 7px;
+  }
+  .filename:has(.codeViews) #demo {
+    display: none;
+  }
+}
+@media (max-width: 520px), (min-width: 801px) and (max-width: 990px) {
+  .codeViews {
+    padding: 2px;
+  }
+  .codeViews button {
+    font-size: 0.75rem;
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  .codeViews button svg {
+    width: 13px;
+    height: 13px;
+  }
+  .pseudoMode #lines {
+    font-size: calc(clamp(0.82rem, 3.5vw, 0.95rem) * var(--scale, 1));
+  }
+}
+@media (max-width: 365px), (min-width: 801px) and (max-width: 880px) {
+  .codeViews button svg {
+    display: none;
+  }
+  .codeViews button {
+    padding-inline: 5px;
+  }
+}

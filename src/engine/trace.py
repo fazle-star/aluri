@@ -261,6 +261,120 @@ class Branches(ast.NodeTransformer):
         return node
     visit_While=visit_If
 
+# Read-only pseudocode. Generate one display row per original source line.
+# The trace uses those exact line numbers, including skipped branches and loops.
+# Keep unsupported syntax visible instead of making up a translation.
+def pseudocode_for_tree(src, tree):
+    rows = src.split('\n')
+    result = [line if not line.strip() or line.lstrip().startswith('#')
+              else line[:len(line)-len(line.lstrip())] + 'Python · ' + line.lstrip()
+              for line in rows]
+    statements = {}
+    headers = {}
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.stmt, ast.ExceptHandler)):
+            statements.setdefault(node.lineno, []).append(node)
+        # A keyword such as else has no independent AST statement.
+        for field in ('orelse', 'finalbody'):
+            branch = getattr(node, field, [])
+            body = getattr(node, 'body', [])
+            if not branch or not body or not isinstance(node, ast.stmt):
+                continue
+            if field == 'finalbody':
+                label, keyword = 'SELALU JALANKAN', 'finally'
+            elif isinstance(node, (ast.For, ast.AsyncFor, ast.While)):
+                label, keyword = 'JIKA PERULANGAN SELESAI TANPA break', 'else'
+            elif isinstance(node, ast.If):
+                if isinstance(branch[0], ast.If) and rows[branch[0].lineno-1].lstrip().startswith('elif'):
+                    continue
+                label, keyword = 'JIKA TIDAK', 'else'
+            elif isinstance(node, (ast.Try, ast.TryStar)):
+                label, keyword = 'JIKA TIDAK ADA ERROR', 'else'
+            else:
+                continue
+            indent = len(rows[node.lineno-1])-len(rows[node.lineno-1].lstrip())
+            # Only look at the narrow region immediately before the suite, at the
+            # header's original indentation, never text inside its statements.
+            for n in range(branch[0].lineno-2, node.lineno-1, -1):
+                raw = rows[n]
+                if len(raw)-len(raw.lstrip()) == indent and raw.lstrip().split(':',1)[0].strip() == keyword:
+                    headers[n+1] = label
+                    break
+    operators = {ast.Add: '+', ast.Sub: '-', ast.Mult: '*', ast.Div: '/',
+                 ast.FloorDiv: '//', ast.Mod: '%', ast.Pow: '**',
+                 ast.BitOr: '|', ast.BitAnd: '&', ast.BitXor: '^',
+                 ast.LShift: '<<', ast.RShift: '>>', ast.MatMult: '@'}
+
+    def expr(node):
+        return ast.unparse(node) if node is not None else ''
+
+    def call_args(node):
+        parts = [expr(a) for a in node.args]
+        parts += [(k.arg+'=' if k.arg else '**')+expr(k.value) for k in node.keywords]
+        return ', '.join(parts)
+
+    def describe(node, raw):
+        if isinstance(node, ast.Assign):
+            return 'Tetapkan ' + ', '.join(expr(x) for x in node.targets) + ' ← ' + expr(node.value)
+        if isinstance(node, ast.AnnAssign):
+            if node.value is None:
+                return 'Deklarasikan ' + expr(node.target) + ': ' + expr(node.annotation)
+            return 'Tetapkan ' + expr(node.target) + ' ← ' + expr(node.value)
+        if isinstance(node, ast.AugAssign) and type(node.op) in operators:
+            # Keep complex targets single, just as Python evaluates them once.
+            target, op = expr(node.target), operators[type(node.op)]
+            if isinstance(node.target, ast.Name):
+                return 'Perbarui ' + target + ' ← ' + target + ' ' + op + ' (' + expr(node.value) + ')'
+            return 'Perbarui ' + target + ' dengan ' + op + '= ' + expr(node.value)
+        if isinstance(node, ast.If):
+            return ('JIKA TIDAK, JIKA ' if raw.startswith('elif') else 'JIKA ') + expr(node.test) + ' MAKA'
+        if isinstance(node, ast.For):
+            return 'UNTUK ' + expr(node.target) + ' DALAM ' + expr(node.iter) + ' LAKUKAN'
+        if isinstance(node, ast.While):
+            return 'SELAMA ' + expr(node.test) + ' LAKUKAN'
+        if isinstance(node, ast.FunctionDef):
+            return 'FUNGSI ' + node.name + '(' + expr(node.args) + ')'
+        if isinstance(node, ast.ClassDef):
+            return 'KELAS ' + node.name + ('(' + ', '.join([expr(x) for x in node.bases] + [(x.arg+'=' if x.arg else '**')+expr(x.value) for x in node.keywords]) + ')' if node.bases or node.keywords else '')
+        if isinstance(node, ast.Return):
+            return 'KEMBALIKAN' + (' ' + expr(node.value) if node.value else '')
+        if isinstance(node, ast.Break):
+            return 'HENTIKAN perulangan'
+        if isinstance(node, ast.Continue):
+            return 'LANJUT ke iterasi berikutnya'
+        if isinstance(node, ast.Pass):
+            return 'LEWATI (tanpa tindakan)'
+        if isinstance(node, ast.Expr) and isinstance(node.value, ast.Call):
+            call = node.value
+            if isinstance(call.func, ast.Name) and call.func.id == 'print':
+                return 'TAMPILKAN ' + (call_args(call) or '(baris kosong)')
+            return 'Panggil ' + expr(call)
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            return 'IMPOR ' + expr(node)
+        if isinstance(node, (ast.Try, ast.TryStar)):
+            return 'COBA JALANKAN'
+        if isinstance(node, ast.ExceptHandler):
+            return 'JIKA ERROR' + (' ' + expr(node.type) if node.type else '') + (' SEBAGAI '+node.name if node.name else '')
+        if isinstance(node, ast.Raise):
+            return 'MUNCULKAN ERROR' + (' ' + expr(node.exc) if node.exc else '')
+        if isinstance(node, ast.Delete):
+            return 'HAPUS ' + ', '.join(expr(x) for x in node.targets)
+        return 'Python · ' + raw
+
+    for n, nodes in statements.items():
+        # Same-line suites and semicolon-separated statements stay intact,
+        # rather than silently dropping commands.
+        if len(nodes) != 1:
+            continue
+        raw = rows[n-1].lstrip()
+        indent = rows[n-1][:len(rows[n-1])-len(raw)]
+        result[n-1] = indent + describe(nodes[0], raw)
+    for n, label in headers.items():
+        if n not in statements:
+            raw = rows[n-1]
+            result[n-1] = raw[:len(raw)-len(raw.lstrip())] + label
+    return result
+
 def trace_code(src,values=()):
     buf=Output()
     steps=[]
@@ -277,6 +391,7 @@ def trace_code(src,values=()):
     errors={}
     failure=None
     failure_facts=None
+    pseudocode=None
     def take_input(prompt=''):
         try: value=next(inputs)
         except StopIteration: raise NeedInput(str(prompt)[:250])
@@ -476,6 +591,11 @@ def trace_code(src,values=()):
         return trace
     try:
         tree=ast.parse(src,'main.py')
+        try:
+            pseudocode=pseudocode_for_tree(src,tree)
+        except Exception:
+            # Translation is optional; failure must not prevent execution.
+            pass
         origin=ValueTrace(tree,lines,globs,show)
         code=compile(ast.fix_missing_locations(Branches().visit(tree)),'main.py','exec')
         with contextlib.redirect_stdout(buf):
@@ -505,4 +625,4 @@ def trace_code(src,values=()):
         'ModuleNotFoundError':'Modul ini tidak tersedia di Python versi browser.',
         'RecursionError':'Pemanggilan fungsi terlalu dalam. Periksa kondisi berhentinya.'}.get(name,'Eksekusi berhenti di baris '+str(n)+'. Periksa pesan Python dan langkah sebelumnya.')
         push(n,'Terjadi error',desc,'error',rows,name+': '+str(exc)[:300],facts=failure_facts)
-    return json.dumps(dict(steps=steps),ensure_ascii=False)
+    return json.dumps(dict(steps=steps,pseudocode=pseudocode),ensure_ascii=False)
