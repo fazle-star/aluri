@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { icons } from './data/icons.js'
 import examples from './data/examples.json'
+import examplePseudocode from './data/pseudocode.json'
 import { pythonRun, getAssets } from './engine/runner.js'
 import { createIntro } from './intro.js'
 import { installGuide } from './guide.js'
@@ -46,7 +47,17 @@ export function mountAluri() {
       return false
     }
   }
+  const bundledPseudo = (code) =>
+    examplePseudocode[examples.findIndex((ex) => ex[3] === code)] || null
+  const validPseudo = (rows, code) =>
+    Array.isArray(rows) &&
+    rows.length === code.split('\n').length &&
+    rows.every((row) => typeof row === 'string')
+      ? rows
+      : null
   let program = examples[0][3],
+    pseudocode = bundledPseudo(program),
+    codeView = 'python',
     steps = examples[0][4],
     pos = 4,
     editing = false,
@@ -273,10 +284,46 @@ export function mountAluri() {
       '</button>'
     )
   }
-  function paintLines() {
-    detail = false
-    trail = []
-    const ls = program.split('\n')
+  function syncCodeView() {
+    const available = !!validPseudo(pseudocode, program)
+    if (!available) codeView = 'python'
+    const active = !editing && codeView === 'pseudo'
+    $('codePanel').classList.toggle('pseudoMode', active)
+    $('pythonView').setAttribute('aria-pressed', String(!active))
+    $('pseudoView').setAttribute('aria-pressed', String(active))
+    $('pseudoView').disabled = editing || !available
+    $('pseudoView').title = editing
+      ? 'Visualisasikan kode terlebih dahulu'
+      : available
+        ? 'Lihat pseudocode (baca saja)'
+        : 'Pseudocode tidak tersedia; periksa sintaks Python'
+    $('lines').setAttribute('aria-label', active ? 'Pseudocode, baca saja' : 'Baris kode Python')
+    $('codePanel').setAttribute('aria-label', active ? 'Pseudocode' : 'Kode Python')
+    $('copy').title = active ? 'Salin pseudocode' : 'Salin kode'
+    $('copy').setAttribute('aria-label', $('copy').title)
+  }
+  function pseudoHighlight(s) {
+    const match =
+      /^(\s*)(Tetapkan|Perbarui|Deklarasikan|Panggil|FUNGSI|KELAS|JIKA TIDAK, JIKA|JIKA TIDAK ADA ERROR|JIKA TIDAK|JIKA ERROR|JIKA PERULANGAN SELESAI TANPA break|JIKA|UNTUK|SELAMA|KEMBALIKAN|TAMPILKAN|HENTIKAN|LANJUT|LEWATI|IMPOR|COBA JALANKAN|SELALU JALANKAN|MUNCULKAN ERROR|HAPUS|Python ·)(?=\s|$)/.exec(
+        s,
+      )
+    if (!match) return highlight(s)
+    return (
+      esc(match[1]) +
+      '<span class="pseudoKeyword">' +
+      esc(match[2]) +
+      '</span>' +
+      highlight(s.slice(match[0].length))
+    )
+  }
+  function paintLines(reset = true) {
+    if (reset) {
+      detail = false
+      trail = []
+    }
+    syncCodeView()
+    const active = codeView === 'pseudo' && !!pseudocode
+    const ls = active ? pseudocode : program.split('\n')
     $('codePanel').classList.toggle('long', ls.length > 7)
     $('lines').innerHTML = ls
       .map(
@@ -286,7 +333,7 @@ export function mountAluri() {
           '"><span class="num">' +
           (i + 1) +
           '</span><span>' +
-          highlight(s) +
+          (active ? pseudoHighlight(s) : highlight(s)) +
           '</span></div>',
       )
       .join('')
@@ -533,7 +580,15 @@ export function mountAluri() {
           showPanel(
             'Masih bingung?',
             'learning-panel question-panel',
-            <Questions info={info} step={step} pos={pos} nextLine={nextLine} snippet={program.split('\n')[step.n - 1] ?? ''} program={program} onClose={close} />,
+            <Questions
+              info={info}
+              step={step}
+              pos={pos}
+              nextLine={nextLine}
+              snippet={program.split('\n')[step.n - 1] ?? ''}
+              program={program}
+              onClose={close}
+            />,
           )
         }
       />,
@@ -637,6 +692,7 @@ export function mountAluri() {
   function editMode(yes, value = program, keepDraft = false) {
     stop()
     editing = yes
+    syncCodeView()
     document.body.classList.toggle('editing', yes)
     $('inspector').hidden = $('viewer').hidden = $('timeline').hidden = yes
     document.querySelector('.editHelp').hidden =
@@ -661,8 +717,9 @@ export function mountAluri() {
       render()
     }
   }
-  function loadTrace(code, result, isExample = false, idx = 0) {
+  function loadTrace(code, result, isExample = false, idx = 0, translated = bundledPseudo(code)) {
     program = code
+    pseudocode = validPseudo(translated, code)
     steps = result
     pos = Math.min(idx, result.length - 1)
     beforeFirstPrint = prediction && pos === 0 && predictionAt(steps, 0)
@@ -695,19 +752,28 @@ export function mountAluri() {
     if (!editing) render()
   }
   function editActions() {
+    const switchCodeView = (mode) => {
+      if (editing || mode === codeView || (mode === 'pseudo' && !pseudocode)) return
+      codeView = mode
+      paintLines(false)
+      render()
+    }
+    on('pythonView', () => switchCodeView('python'))
+    on('pseudoView', () => switchCodeView('pseudo'))
     on('edit', () => editMode(!editing))
     on('editorTab', () => {
       if (!editing) editMode(true)
       else editor.focus()
     })
     on('copy', async () => {
-      const source = editing ? editor.value : program
+      const pseudoActive = !editing && codeView === 'pseudo' && pseudocode
+      const source = editing ? editor.value : pseudoActive ? pseudocode.join('\n') : program
       try {
         await navigator.clipboard.writeText(source)
-        toast('Kode disalin.')
+        toast(pseudoActive ? 'Pseudocode disalin.' : 'Kode disalin.')
       } catch {
         openBox(
-          'Salin kode',
+          pseudoActive ? 'Salin pseudocode' : 'Salin kode',
           '<textarea id="manual" readonly rows="9">' +
             esc(source) +
             '</textarea><p>Salin teks yang dipilih.</p>',
@@ -801,7 +867,7 @@ export function mountAluri() {
         runCtrl = null
       }
       close()
-      if (result.steps) return result.steps
+      if (result.steps) return result
       if (inputs.length >= 20) {
         toast('Maksimal 20 input per penelusuran.')
         return null
@@ -819,10 +885,11 @@ export function mountAluri() {
       editor.focus()
       return
     }
-    const trace = await compute(src)
-    if (trace) {
+    const result = await compute(src)
+    if (result) {
+      const trace = result.steps
       remember(src)
-      loadTrace(src, trace)
+      loadTrace(src, trace, false, 0, result.pseudocode)
       if (trace.at(-1).kind === 'error' && trace.length > 1)
         toast('Ada error di baris ' + trace.at(-1).n + '. Telusuri langkah penyebabnya.')
     }
@@ -887,10 +954,12 @@ export function mountAluri() {
         $('invalid').textContent = 'Isi kedua kode terlebih dahulu.'
         return
       }
-      const first = await compute(a)
-      if (!first) return
-      const second = await compute(b)
-      if (!second) return
+      const resultA = await compute(a)
+      if (!resultA) return
+      const resultB = await compute(b)
+      if (!resultB) return
+      const first = resultA.steps,
+        second = resultB.steps
       let i = 0,
         max = Math.max(first.length, second.length)
       openBox(
@@ -1120,9 +1189,20 @@ export function mountAluri() {
     expand,
     dismissMenu,
     getMenu: () => activeMenu,
-    getEditor: () => ({ program, steps, pos, editing, isDemo, beforeFirstPrint }),
+    getEditor: () => ({
+      program,
+      steps,
+      pos,
+      editing,
+      isDemo,
+      beforeFirstPrint,
+      pseudocode,
+      codeView,
+    }),
     setEditor: (state) => {
       ;({ program, steps, pos, isDemo, beforeFirstPrint = false } = state)
+      pseudocode = validPseudo(state.pseudocode ?? bundledPseudo(program), program)
+      codeView = state.codeView || 'python'
     },
   })
 }
