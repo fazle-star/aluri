@@ -1,0 +1,59 @@
+[
+  [
+    "FUNGSI mesin(angka)",
+    "    TAMPILKAN angka",
+    "",
+    "Tetapkan x ← 5",
+    "Panggil mesin(x + 10)",
+    "Panggil mesin(x)"
+  ],
+  [
+    "Tetapkan harga ← 12000",
+    "Tetapkan jumlah ← 3",
+    "Tetapkan total ← harga * jumlah",
+    "Tetapkan total ← total - 2000",
+    "TAMPILKAN total"
+  ],
+  [
+    "Tetapkan nilai ← 78",
+    "JIKA nilai >= 85 MAKA",
+    "    TAMPILKAN 'Sangat baik'",
+    "JIKA TIDAK, JIKA nilai >= 70 MAKA",
+    "    TAMPILKAN 'Lulus'",
+    "JIKA TIDAK",
+    "    TAMPILKAN 'Coba lagi'"
+  ],
+  [
+    "Tetapkan total ← 0",
+    "UNTUK i DALAM range(1, 5) LAKUKAN",
+    "    Perbarui total ← total + (i)",
+    "    TAMPILKAN total",
+    "TAMPILKAN 'Selesai'"
+  ],
+  [
+    "Tetapkan buah ← ['apel', 'jeruk', 'apel']",
+    "Tetapkan jumlah ← {}",
+    "",
+    "UNTUK nama DALAM buah LAKUKAN",
+    "    Tetapkan jumlah[nama] ← jumlah.get(nama, 0) + 1",
+    "",
+    "TAMPILKAN jumlah"
+  ],
+  [
+    "FUNGSI faktorial(n)",
+    "    JIKA n <= 1 MAKA",
+    "        KEMBALIKAN 1",
+    "    KEMBALIKAN n * faktorial(n - 1)",
+    "",
+    "Tetapkan hasil ← faktorial(4)",
+    "TAMPILKAN hasil"
+  ],
+  [
+    "Tetapkan saldo ← 15000",
+    "Tetapkan orang ← 3",
+    "Perbarui orang ← orang - (3)",
+    "Tetapkan bagian ← saldo / orang",
+    "TAMPILKAN bagian"
+  ],
+  ["Tetapkan nama ← input('Siapa namamu? ')", "TAMPILKAN 'Halo,', nama"]
+]
