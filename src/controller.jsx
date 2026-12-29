@@ -468,6 +468,7 @@ export function mountAluri() {
     dia.className = className
     menuRoot = createRoot(content)
     flushSync(() => menuRoot.render(component))
+    if (dia.classList.contains('question-panel')) $('questionClose').focus({ preventScroll: true })
   }
 
   function paintHelp(step, info) {
@@ -531,8 +532,8 @@ export function mountAluri() {
         ask={() =>
           showPanel(
             'Masih bingung?',
-            'learning-panel',
-            <Questions info={info} step={step} pos={pos} nextLine={nextLine} snippet={program.split('\n')[step.n - 1] ?? ''} program={program} />,
+            'learning-panel question-panel',
+            <Questions info={info} step={step} pos={pos} nextLine={nextLine} snippet={program.split('\n')[step.n - 1] ?? ''} program={program} onClose={close} />,
           )
         }
       />,
