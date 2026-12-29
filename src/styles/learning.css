@@ -827,3 +827,100 @@
   outline: 2px solid var(--signal);
   outline-offset: 2px;
 }
+
+/* One accessible dialog, two independently scrollable cards on desktop. */
+.question-panel > .dialogTitle {
+  display: none;
+}
+.question-card {
+  min-width: 0;
+}
+.ai-answer-panel {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.ai-answer-heading h2:focus {
+  outline: none;
+}
+.ai-answer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ai-answer-meta .outline {
+  font-size: .8rem;
+  padding: 6px 10px;
+}
+.ai-answer-entry {
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.ai-answer-entry .ai-answer-question {
+  font-weight: 700;
+  padding: 5px 0 12px;
+}
+.ai-answer-entry .ai-answer-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0;
+}
+.reopen-ai-answers {
+  margin-top: 12px;
+}
+@media (min-width: 900px) {
+  #modal.learning-panel.question-panel {
+    --question-width: min(472px, 44vw);
+    width: var(--question-width);
+    max-width: 94vw;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    transition: width 280ms cubic-bezier(.2,.72,.25,1);
+  }
+  #modal.question-panel:has(.ai-answer-panel) {
+    width: min(1040px, 94vw);
+  }
+  .question-layout {
+    display: grid;
+    grid-template-columns: var(--question-width) minmax(0, 1fr);
+    align-items: center;
+  }
+  .question-layout:has(.ai-answer-panel) {
+    column-gap: 16px;
+  }
+  .question-layout .question-card {
+    max-height: 90dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 26px 28px;
+    background: var(--surface);
+    box-shadow: 0 28px 96px #08172e38;
+  }
+  .question-layout .ai-answer-panel {
+    margin: 0;
+    animation: answer-card-in 240ms 100ms both;
+    scrollbar-gutter: stable;
+  }
+  @keyframes answer-card-in {
+    from { opacity: 0; transform: translateX(10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #modal.learning-panel.question-panel {
+    transition: none;
+  }
+  .question-layout .ai-answer-panel {
+    animation: none;
+  }
+}
