@@ -115,15 +115,33 @@ function formatAiAnswer(answer) {
   })
 }
 
-export function Questions({ info, step, pos, nextLine, snippet, program }) {
+export function Questions({ info, step, pos, nextLine, snippet, program, onClose }) {
   const [active, setActive] = useState(0)
   const [query, setQuery] = useState('')
   const [submitted, setSubmitted] = useState('')
   const [scope, setScope] = useState('step')
   const [responses, setResponses] = useState([])
+  const [answersOpen, setAnswersOpen] = useState(false)
   const [missing, setMissing] = useState(false)
   const questions = questionsFor(info, step, nextLine)
   const list = useRef(null)
+  const questionInput = useRef(null)
+  const answerPanel = useRef(null)
+  const answerHeading = useRef(null)
+  const showAnswers = answersOpen && responses.length > 0
+
+  function hideAnswers(clear = false) {
+    setAnswersOpen(false)
+    if (clear) setResponses([])
+    questionInput.current?.focus({ preventScroll: true })
+  }
+
+  useEffect(() => {
+    if (!showAnswers) return
+    // Bring the latest answer into view, without scrolling the question card.
+    answerPanel.current?.scrollTo({ top: 0 })
+    answerHeading.current?.focus({ preventScroll: true })
+  }, [showAnswers, responses])
 
   function find(e) {
     e.preventDefault()
@@ -139,99 +157,122 @@ export function Questions({ info, step, pos, nextLine, snippet, program }) {
   }
 
   return (
-    <div className="question-list" ref={list}>
-      <div className="aid-kicker">
-        <Icon name="route" /> Langkah {pos + 1} <span>/</span> Baris {step.n}
-        <em>Di perangkat ini</em>
-      </div>
-      <p className="aid-prompt">Pilih pertanyaan atau tulis pertanyaanmu.</p>
-      {questions.map(([q, a], i) => (
-        <div className="qa" key={q}>
-          <button
-            aria-expanded={active === i}
-            aria-controls={'qa-' + i}
-            onClick={() => {
-              setMissing(false)
-              setSubmitted('')
-              setActive(i === active ? -1 : i)
-            }}
-          >
-            {q}
-            <Icon name="chevron-down" />
+    <div className="question-layout">
+      <div className="question-card question-list" ref={list}>
+        <div className="dialogTitle">
+          <h2>Masih bingung?</h2>
+          <button className="icon" id="questionClose" type="button" aria-label="Tutup" onClick={onClose}>
+            <Icon name="x" />
           </button>
-          <p id={'qa-' + i} hidden={active !== i}>{a}</p>
         </div>
-      ))}
-      {AI_ENABLED && (
-        <div className="ai-scope">
-          <span className="ai-scope-label">Konteks pertanyaan</span>
-          <div className="ai-scope-options" role="group" aria-label="Konteks pertanyaan">
-            <button type="button" aria-pressed={scope === 'step'} onClick={() => {
-              setScope('step')
-              setSubmitted('')
-              setMissing(false)
-            }}>Langkah aktif</button>
-            <button type="button" aria-pressed={scope === 'global'} onClick={() => {
-              setScope('global')
-              setSubmitted('')
-              setMissing(false)
-            }}>Seluruh kode <span>AI</span></button>
-          </div>
+        <div className="aid-kicker">
+          <Icon name="route" /> Langkah {pos + 1} <span>/</span> Baris {step.n}
+          <em>Di perangkat ini</em>
         </div>
-      )}
-      <form className="free-question" role="search" onSubmit={find}>
-        <input
-          aria-label="Tanya tentang kode"
-          value={query}
-          onChange={e => {
-            setMissing(false)
-            setSubmitted('')
-            setQuery(e.target.value)
-          }}
-          placeholder="Tanya tentang kode..."
-          autoComplete="off"
-          maxLength={500}
-        />
-        <button aria-label="Cari penjelasan" disabled={!query.trim()}>
-          <Icon name="arrow-right" />
-        </button>
-      </form>
-      {missing && (
-        <p role="status" className="aid-note">
-          Belum ada jawaban lokal yang cocok.
-        </p>
-      )}
-      <small>
-        Jawaban lokal tidak mengirim kode. AI bersifat opsional dan hanya
-        mengirim konteks setelah kamu menyetujuinya.
-      </small>
-      {responses.length > 0 && (
-        <section style={{ marginTop: 14 }} aria-label="Riwayat penjelasan AI">
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center', marginBottom: 6 }}>
-            <strong>Penjelasan sebelumnya</strong>
-            <button className="outline" type="button" onClick={() => setResponses([])}>Hapus</button>
+        <p className="aid-prompt">Pilih pertanyaan atau tulis pertanyaanmu.</p>
+        {questions.map(([q, a], i) => (
+          <div className="qa" key={q}>
+            <button
+              aria-expanded={active === i}
+              aria-controls={'qa-' + i}
+              onClick={() => {
+                setMissing(false)
+                setSubmitted('')
+                setActive(i === active ? -1 : i)
+              }}
+            >
+              {q}
+              <Icon name="chevron-down" />
+            </button>
+            <p id={'qa-' + i} hidden={active !== i}>{a}</p>
           </div>
-          {responses.map((entry, i) => (
-            <article key={i} className="qa" style={{ padding: 12, marginBottom: 8 }}>
+        ))}
+        {AI_ENABLED && (
+          <div className="ai-scope">
+            <span className="ai-scope-label">Konteks pertanyaan</span>
+            <div className="ai-scope-options" role="group" aria-label="Konteks pertanyaan">
+              <button type="button" aria-pressed={scope === 'step'} onClick={() => {
+                setScope('step')
+                setSubmitted('')
+                setMissing(false)
+              }}>Langkah aktif</button>
+              <button type="button" aria-pressed={scope === 'global'} onClick={() => {
+                setScope('global')
+                setSubmitted('')
+                setMissing(false)
+              }}>Seluruh kode <span>AI</span></button>
+            </div>
+          </div>
+        )}
+        <form className="free-question" role="search" onSubmit={find}>
+          <input
+            ref={questionInput}
+            aria-label="Tanya tentang kode"
+            value={query}
+            onChange={e => {
+              setMissing(false)
+              setSubmitted('')
+              setQuery(e.target.value)
+            }}
+            placeholder="Tanya tentang kode..."
+            autoComplete="off"
+            maxLength={500}
+          />
+          <button aria-label="Cari penjelasan" disabled={!query.trim()}>
+            <Icon name="arrow-right" />
+          </button>
+        </form>
+        {missing && (
+          <p role="status" className="aid-note">
+            Belum ada jawaban lokal yang cocok.
+          </p>
+        )}
+        <small>
+          Jawaban lokal tidak mengirim kode. AI bersifat opsional dan hanya
+          mengirim konteks setelah kamu menyetujuinya.
+        </small>
+        {AI_ENABLED && submitted && (
+          <AiTutor
+            key={scope + submitted}
+            info={info}
+            step={step}
+            pos={pos}
+            snippet={snippet}
+            question={submitted}
+            scope={scope}
+            program={program}
+            onAnswer={entry => {
+              setResponses(previous => [...previous, entry].slice(-12))
+              setAnswersOpen(true)
+            }}
+          />
+        )}
+        {responses.length > 0 && !showAnswers && (
+          <button type="button" className="outline reopen-ai-answers" onClick={() => setAnswersOpen(true)}>
+            Lihat jawaban AI ({responses.length})
+          </button>
+        )}
+      </div>
+      {showAnswers && (
+        <section className="ai-answer-panel question-card" ref={answerPanel} aria-labelledby="aiAnswerTitle">
+          <div className="dialogTitle ai-answer-heading">
+            <h2 id="aiAnswerTitle" ref={answerHeading} tabIndex={-1}>Jawaban Aluri AI</h2>
+            <button type="button" className="icon" aria-label="Tutup jawaban AI" onClick={() => hideAnswers()}>
+              <Icon name="x" />
+            </button>
+          </div>
+          <div className="ai-answer-meta">
+            <small>{responses.length} penjelasan · Terbaru di atas</small>
+            <button type="button" className="outline" onClick={() => hideAnswers(true)}>Hapus</button>
+          </div>
+          {[...responses].reverse().map((entry, i) => (
+            <article key={responses.length - 1 - i} className="qa ai-answer-entry">
               <small>{entry.scope === 'global' ? 'Seluruh kode' : 'Langkah aktif'} / AI</small>
-              <p style={{ fontWeight: 650 }}>{entry.question}</p>
-              <p style={{ whiteSpace: 'pre-wrap' }}>{formatAiAnswer(entry.answer)}</p>
+              <p className="ai-answer-question">{entry.question}</p>
+              <p className="ai-answer-text">{formatAiAnswer(entry.answer)}</p>
             </article>
           ))}
         </section>
-      )}
-      {AI_ENABLED && submitted && (
-        <AiTutor
-          key={scope + submitted}
-          info={info}
-          step={step}
-          pos={pos}
-          snippet={snippet}
-          question={submitted}
-          scope={scope}
-          program={program}
-          onAnswer={entry => setResponses(previous => [...previous, entry].slice(-12))}
-        />
       )}
     </div>
   )
