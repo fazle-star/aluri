@@ -1,5 +1,126 @@
 import { AI_ENABLED } from '../ai-public-config.js'
 import Icon from './Icon.jsx'
+
+const cardStyle = { background: 'var(--panel)', borderColor: 'var(--line)' }
+const mutedStyle = { color: 'var(--muted)' }
+const routeStyle = { color: 'var(--done)', background: 'var(--shade)' }
+
+function jumpToFeatures() {
+  const heading = document.getElementById('featureGuideTitle')
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  heading?.focus({ preventScroll: true })
+  document.getElementById('featureGuide')?.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' })
+}
+
+function GuideCard({ icon, title, route, wide = false, children }) {
+  return (
+    <article
+      className={'tw:rounded-2xl tw:border tw:border-solid tw:p-5 tw:sm:p-7 tw:min-w-0' + (wide ? ' tw:md:col-span-2' : '')}
+      style={cardStyle}
+    >
+      <div className="tw:flex tw:items-center tw:justify-between tw:gap-4 tw:mb-4">
+        <span className="tw:inline-flex tw:items-center tw:gap-2 tw:rounded-md tw:px-3 tw:py-2 tw:text-sm tw:font-semibold" style={routeStyle}>
+          <Icon name={icon} /> {route}
+        </span>
+      </div>
+      <h3 style={{ fontSize: '1.22rem', fontWeight: 750, letterSpacing: '-.035em', marginBottom: 12 }}>{title}</h3>
+      <div className="tw:grid tw:gap-3 tw:text-[0.95rem] tw:leading-relaxed" style={mutedStyle}>{children}</div>
+    </article>
+  )
+}
+
+function FeatureGuide() {
+  return (
+    <section id="featureGuide" className="tw:max-w-[1140px] tw:mx-auto tw:mt-24 tw:md:mt-36"
+      aria-labelledby="featureGuideTitle" style={{ scrollMarginTop: 'calc(var(--navH, 78px) + 24px)' }}>
+      <p className="gLabel">PANDUAN FITUR</p>
+      <h2 id="featureGuideTitle" tabIndex={-1}
+        style={{ fontSize: 'clamp(2.25rem, 4vw, 3.8rem)', fontWeight: 770, letterSpacing: '-.05em', lineHeight: 1.1 }}>
+        Pahami prosesnya<span>.</span>
+      </h2>
+      <p className="tw:max-w-[680px] tw:leading-relaxed" style={{ ...mutedStyle, margin: '16px 0 32px' }}>
+        Sudah bisa maju dan mundur satu langkah? Sekarang gunakan fitur berikut untuk mencari asal nilai, bertanya, menguji pemahaman, dan kembali ke kode yang pernah kamu pelajari.
+      </p>
+      <div className="tw:grid tw:grid-cols-1 tw:md:grid-cols-2 tw:gap-4 tw:md:gap-5">
+        <GuideCard icon="git-branch" title="Asal nilai" route="Penjelasan eksekusi → Asal nilai">
+          <p>Buka <b>Contoh → Variabel dan operasi</b>. Maju ke baris <code>total = total - 2000</code>, lalu pilih Asal nilai.</p>
+          <div className="tw:rounded-xl tw:p-4 tw:grid tw:gap-2" style={{ background: 'var(--shade)', color: 'var(--ink)' }}>
+            <code className="tw:text-center tw:text-base">36000 − 2000 = 34000</code>
+            <span><b>36000</b> berasal dari nilai total sebelumnya.</span>
+            <span><b>2000</b> adalah angka yang ditulis langsung di kode (literal).</span>
+          </div>
+          <p>Ketuk label baris atau langkah asal untuk menelusuri nilai sebelumnya. Gunakan <b>Kembali ke baris</b> untuk kembali. Petunjuk mengikuti kode dan langkah aktif, termasuk kode buatanmu.</p>
+        </GuideCard>
+        <GuideCard icon="circle-help" title="Masih bingung?" route="Penjelasan eksekusi → Masih bingung?">
+          <p>Pilih pertanyaan yang tersedia atau ketik pertanyaan seperti <b>“Kenapa nilai ini berubah?”</b> di kolom Tanya tentang kode, lalu tekan panah.</p>
+          <p>Dalam mode <b>Langkah aktif</b>, aluri mencari penjelasan lokal yang cocok dengan langkah saat ini. Jawaban lokal tidak membutuhkan AI dan tidak mengirim kode ke server.</p>
+          <p>Kalau penjelasan lokal belum cocok, kamu bisa melanjutkan ke opsi AI untuk mendapat penjelasan tambahan.</p>
+        </GuideCard>
+        {AI_ENABLED && (
+          <GuideCard icon="route" title="Tanya Aluri AI" route="Masih bingung? → Tanya AI" wide>
+            <div className="tw:grid tw:grid-cols-1 tw:md:grid-cols-2 tw:gap-4">
+              <div className="tw:rounded-xl tw:p-4" style={{ background: 'var(--shade)' }}>
+                <b style={{ color: 'var(--ink)' }}>Langkah aktif</b>
+                <p style={{ marginTop: 8 }}>Untuk memahami perubahan nilai, operasi, atau perilaku baris yang sedang ditelusuri.</p>
+                <code className="tw:block" style={{ marginTop: 8 }}>Kenapa total menjadi 34000?</code>
+              </div>
+              <div className="tw:rounded-xl tw:p-4" style={{ background: 'var(--shade)' }}>
+                <b style={{ color: 'var(--ink)' }}>Seluruh kode (AI)</b>
+                <p style={{ marginTop: 8 }}>Untuk menanyakan bagian lain dari kode, meskipun barisnya belum dijalankan.</p>
+                <code className="tw:block" style={{ marginTop: 8 }}>Angka 2000 dapat dari mana?</code>
+              </div>
+            </div>
+            <ol className="tw:grid tw:gap-2" style={{ margin: '8px 0', paddingLeft: 22 }}>
+              <li>Pilih cakupan, ketik pertanyaan, lalu tekan panah.</li>
+              <li>Pilih <b>Jelaskan dengan AI</b> atau <b>Tanya seluruh kode dengan AI</b>.</li>
+              <li>Tinjau data yang akan dikirim, selesaikan verifikasi keamanan jika diminta, lalu pilih <b>Kirim konteks &amp; tanya AI</b>.</li>
+            </ol>
+            <div className="tw:grid tw:grid-cols-2 tw:gap-2 tw:rounded-xl tw:p-3" style={{ background: 'var(--shade)' }} aria-label="Ilustrasi tata letak desktop, bukan tangkapan layar">
+              <div className="tw:rounded-lg tw:border tw:border-solid tw:p-3 tw:min-w-0" style={cardStyle}>
+                <b className="tw:block tw:text-sm" style={{ color: 'var(--ink)' }}>Masih bingung?</b>
+                <span className="tw:text-sm">2000 dari mana?</span>
+              </div>
+              <div className="tw:rounded-lg tw:border tw:border-solid tw:p-3 tw:min-w-0" style={cardStyle}>
+                <b className="tw:block tw:text-sm" style={{ color: 'var(--ink)' }}>Jawaban Aluri AI</b>
+                <span className="tw:text-sm">2000 adalah literal.</span>
+              </div>
+            </div>
+            <p>Di desktop, jawaban muncul di panel kanan dengan scroll terpisah. Tutup panel jawaban dengan <b>X</b> agar panel pertanyaan kembali ke tengah. <b>Lihat jawaban AI</b> membuka riwayat dalam dialog yang sama tanpa bertanya ulang; <b>Hapus</b> membersihkannya. Di layar sempit, jawaban tampil di bawah pertanyaan.</p>
+            <p className="tw:rounded-lg tw:border-l-4 tw:border-solid tw:p-3" style={{ borderColor: 'var(--done)', background: 'var(--shade)' }}>
+              <b>Privasi dan batas AI:</b> AI bersifat opsional, kuota publik terbatas, dan jawaban bisa keliru. Hanya pertanyaan serta konteks yang disetujui dikirim ke Cloudflare Workers AI. Jangan masukkan data pribadi, kata sandi, atau rahasia. Gunakan petunjuk lokal jika kuota habis.
+            </p>
+          </GuideCard>
+        )}
+        <GuideCard icon="lightbulb" title="Mode Prediksi" route="Mode Prediksi / Pengaturan">
+          <p>Aktifkan Mode Prediksi lalu jalankan langkah berikutnya. Saat akan mencetak output, aluri berhenti untuk meminta tebakanmu.</p>
+          <p>Masukkan jawaban dan pilih <b>Cek jawaban</b>. Jika salah, petunjuk pertama muncul setelah <b>5 detik sejak jawaban salah dikirim</b>. Pilih Petunjuk berikutnya jika masih bingung.</p>
+          <p>Jika tepat, pilih Lihat output untuk lanjut. Kamu juga bisa Lewati atau mematikan mode.</p>
+        </GuideCard>
+        <GuideCard icon="history" title="Riwayat kode" route="Menu Riwayat">
+          <p>Buka Riwayat untuk memilih kembali kode yang sudah dijalankan. Hingga 18 kode unik terbaru disimpan di profil browser ini, bukan disinkronkan ke akun atau perangkat lain.</p>
+          <p>Matikan <b>Simpan riwayat</b> agar kode baru tidak disimpan. Gunakan <b>Hapus riwayat</b> untuk membersihkan riwayat lama tanpa menghapus kode yang sedang dibuka.</p>
+        </GuideCard>
+        <GuideCard icon="git-compare-arrows" title="Bandingkan Kode" route="Pengaturan → Bandingkan Kode">
+          <p>Isi Kode A dan Kode B, pilih Bandingkan, lalu maju atau mundur di nomor langkah yang sama. Perhatikan perbedaan alur, nilai variabel, dan output kedua program.</p>
+          <p>Cocok untuk mencari tahu mengapa kode revisi menghasilkan output yang berbeda.</p>
+        </GuideCard>
+        <GuideCard icon="layers" title="Debug dan ruang lingkup" route="Penjelasan eksekusi → Variabel / Output">
+          <p>Pilih <b>Contoh → Telusuri error</b> untuk belajar membaca langkah yang gagal. Mundur satu langkah dan lihat nilai variabel sebelumnya. Kolom Scope menunjukkan ruang lingkup nama, sementara Call Stack menunjukkan fungsi yang sedang berjalan.</p>
+          <p>Kode sendiri berjalan di browser lewat Pyodide, dengan batas 18.000 karakter, 600 langkah, dan 40 panggilan bertingkat.</p>
+        </GuideCard>
+        <GuideCard icon="settings" title="Atur tampilan dan kontrol" route="Pengaturan / Menu">
+          <p>Ubah ukuran teks kode atau pilih mode gelap/terang. Gunakan kontrol timeline untuk putar, jeda, kembali, lanjut, atau memilih kecepatan.</p>
+          <p>Di desktop, <code>←</code> / <code>→</code> berpindah langkah, <code>Spasi</code> putar atau jeda, dan <code>Ctrl + Enter</code> menjalankan kode saat mengedit.</p>
+        </GuideCard>
+        <GuideCard icon="circle-help" title="Dukung aluri" route="Dukung / Pengaturan → Dukung aluri">
+          <p>Jika aluri membantumu belajar, kamu bisa memberi dukungan sukarela melalui QRIS. Buka panel Dukung aluri dan pindai QR atau simpan gambarnya lewat tombol yang tersedia. Pastikan nama penerima cocok sebelum membayar.</p>
+          <p>Tidak ada kewajiban berdonasi. Semua fitur inti tetap gratis.</p>
+        </GuideCard>
+      </div>
+    </section>
+  )
+}
+
 export default function GuidePage() {
   return (
     <>
@@ -57,6 +178,9 @@ export default function GuidePage() {
                     Gulir untuk mulai
                   </button>
                 </div>
+                <button type="button" className="gTextBtn tw:mt-2" onClick={jumpToFeatures}>
+                  <Icon name="book-open" /> Jelajahi fitur
+                </button>
               </div>
               <div className="gLesson" id="gLesson">
                 <div className="gCaptions" aria-live="polite">
@@ -249,8 +373,8 @@ export default function GuidePage() {
               </button>
             </div>
           </div>
+          <FeatureGuide />
           <div className="gEnd">
-            {AI_ENABLED && <p>Tanya aluri bersifat opsional: hanya pertanyaan dan konteks yang kamu setujui dikirim ke Cloudflare AI. Hindari data sensitif. Eksekusi dan hint lokal tetap berjalan di perangkatmu.</p>}
             <h2>
               Giliranmu menelusuri kode<span>.</span>
             </h2>
